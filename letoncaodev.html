@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letonca Final Rehberi — RTU Türk Öğrenciler İçin</title>
+
+  <!-- Google Fonts: Merriweather (Serif) & Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F4EF',
+            cream: '#FAF8F4',
+            forest: '#1E382C',
+            forestDark: '#162A21',
+            burgundy: '#7D222D',
+            burgundySoft: '#F5ECEE',
+            ink: '#1F2421',
+            muted: '#5A625D',
+            borderWarm: '#DDD7CC'
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F4EF;
+      color: #1F2421;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    h1, h2, h3, .font-serif-title {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    /* PowerPoint 16:9 Stage */
+    .ppt-stage {
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background-color: #FFFFFF;
+      user-select: none;
+    }
+    /* Fullscreen Modal Fallback */
+    .ppt-modal-open {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      background: #141A17 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      padding: 1rem !important;
+    }
+    .ppt-modal-open .ppt-stage-wrapper {
+      width: 100%;
+      max-width: 1200px;
+    }
+    /* Custom scrollbar for thumbnail strip */
+    .thumb-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+    .thumb-strip::-webkit-scrollbar-track {
+      background: #EFECE5;
+      border-radius: 999px;
+    }
+    .thumb-strip::-webkit-scrollbar-thumb {
+      background: #C5BEB2;
+      border-radius: 999px;
+    }
+    /* Subtle paper texture for essay document */
+    .essay-paper {
+      background: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(31, 36, 33, 0.06), 0 0 0 1px #DDD7CC;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-white">
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-50 bg-forest text-white shadow-sm border-b border-forestDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14">
+        <!-- Logo / Title -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <svg class="w-6 h-6 text-[#E6E0D4]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span class="font-serif text-base sm:text-lg font-bold tracking-tight text-[#FAF8F4]">Letonca Final Rehberi</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#E5E2DC]">
+          <a href="#sunum" class="hover:text-white transition-colors py-1 border-b-2 border-transparent hover:border-[#D6CFC2]">Sunum</a>
+          <a href="#hocanin-ornegi" class="hover:text-white transition-colors py-1 border-b-2 border-transparent hover:border-[#D6CFC2]">Hocanın Örneği</a>
+          <a href="#essay" class="hover:text-white transition-colors py-1 border-b-2 border-transparent hover:border-[#D6CFC2]">Essay</a>
+          <a href="#kurallar" class="hover:text-white transition-colors py-1 border-b-2 border-transparent hover:border-[#D6CFC2]">Kurallar</a>
+          <a href="#kontrol-listesi" class="hover:text-white transition-colors py-1 border-b-2 border-transparent hover:border-[#D6CFC2]">Kontrol Listesi</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded text-[#E5E2DC] hover:text-white hover:bg-forestDark focus:outline-none" aria-label="Menüyü aç">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="mobileMenuIcon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-forestDark border-t border-[#2A4A3B]">
+      <div class="px-4 py-3 space-y-1 text-sm font-medium">
+        <a href="#sunum" class="mobile-nav-link block px-3 py-2 rounded text-[#E5E2DC] hover:bg-forest hover:text-white">Sunum (Mana valsts)</a>
+        <a href="#hocanin-ornegi" class="mobile-nav-link block px-3 py-2 rounded text-[#E5E2DC] hover:bg-forest hover:text-white">Hocanın Örneği</a>
+        <a href="#essay" class="mobile-nav-link block px-3 py-2 rounded text-[#E5E2DC] hover:bg-forest hover:text-white">Essay (Es)</a>
+        <a href="#kurallar" class="mobile-nav-link block px-3 py-2 rounded text-[#E5E2DC] hover:bg-forest hover:text-white">Kurallar</a>
+        <a href="#kontrol-listesi" class="mobile-nav-link block px-3 py-2 rounded text-[#E5E2DC] hover:bg-forest hover:text-white">Kontrol Listesi</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
+
+    <!-- ================= 1. HERO / ÜST BÖLÜM ================= -->
+    <section class="pb-8 border-b border-borderWarm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Left: Title & Intro -->
+        <div class="lg:col-span-6 pl-4 border-l-4 border-burgundy">
+          <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Letonca Final Rehberi</h1>
+          <p class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+            RTU Letonca dersi final ödevleri için adım adım sunum simülasyonu, essay örneği, kurallar ve pratik çalışma rehberi. Ders hakkında hiçbir fikri olmayan bir öğrenci bile neyi, ne zaman ve nasıl hazırlayacağını buradan takip edebilir.
+          </p>
+        </div>
+
+        <!-- Right: Two Clickable Date Cards -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Card 1: 7 Ocak 2027 -->
+          <a href="#sunum" class="group block bg-cream hover:bg-white border border-borderWarm hover:border-burgundy rounded-lg p-4 transition-colors shadow-sm">
+            <div class="flex items-center gap-2 text-burgundy font-semibold text-sm">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>7 OCAK 2027</span>
+            </div>
+            <div class="mt-1.5 font-serif font-bold text-ink text-base group-hover:text-forest">Mana valsts</div>
+            <p class="mt-1 text-xs text-muted leading-snug">Ülkem hakkında Letonca PowerPoint sunumu ve sözlü anlatım.</p>
+          </a>
+
+          <!-- Card 2: 14 Ocak 2027 -->
+          <a href="#essay" class="group block bg-cream hover:bg-white border border-borderWarm hover:border-burgundy rounded-lg p-4 transition-colors shadow-sm">
+            <div class="flex items-center gap-2 text-burgundy font-semibold text-sm">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>14 OCAK 2027</span>
+            </div>
+            <div class="mt-1.5 font-serif font-bold text-ink text-base group-hover:text-forest">Eseja “Es”</div>
+            <p class="mt-1 text-xs text-muted leading-snug">Kendim hakkında en az 15 Letonca cümlelik essay ve sözlü sunum.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. İNTERAKTİF POWERPOINT SİMÜLASYONU ================= -->
+    <section id="sunum" class="scroll-mt-20 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <h2 class="text-xl sm:text-2xl font-bold text-ink pl-3.5 border-l-4 border-burgundy">
+          Mana valsts — Ülkem
+        </h2>
+        <span class="text-xs font-medium text-muted bg-cream border border-borderWarm px-3 py-1 rounded">
+          Teslim ve Sunum: 7 Ocak 2027
+        </span>
+      </div>
+
+      <!-- Important Note -->
+      <div class="bg-cream border border-borderWarm border-l-4 border-l-forest rounded-md p-3.5 text-sm text-ink">
+        <strong class="font-semibold text-forest">Önemli Not:</strong> Aşağıdaki 7 slaytlık akış önerilen bir düzendir; hoca kesin bir slayt sayısı belirtmemiştir. Zorunlu olan, belirlenen konu başlıklarının (harita, semboller, başkent, mevsimler, gezilecek yerler, bayramlar) tamamına değinmektir.
+      </div>
+
+      <!-- 2-Column Interactive Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN (~62% -> 7/12): PowerPoint Simulation -->
+        <div class="lg:col-span-7 bg-white border border-borderWarm rounded-lg p-3 sm:p-4 shadow-sm">
+          <!-- Fullscreen Container -->
+          <div id="pptContainer" class="w-full">
+            <div class="ppt-stage-wrapper mx-auto">
+              <!-- Fullscreen Header (only visible in modal fallback) -->
+              <div id="pptModalHeader" class="hidden items-center justify-between text-white mb-2 px-1">
+                <span id="pptModalTitle" class="text-sm font-medium text-[#E5E2DC]">Slayt 1 / 7</span>
+                <button id="pptModalClose" type="button" class="text-xs bg-burgundy hover:bg-[#661B24] text-white px-3 py-1.5 rounded font-medium">
+                  Tam Ekrandan Çık (Esc)
+                </button>
+              </div>
+
+              <!-- 16:9 PowerPoint Slide Canvas -->
+              <div id="pptStage" class="ppt-stage rounded-t-md border border-borderWarm shadow-inner" tabindex="0" aria-label="PowerPoint sunum slaytı">
+                <!-- Dynamic Slide Content Rendered Here -->
+              </div>
+
+              <!-- Player Bar -->
+              <div class="bg-forest text-[#FAF8F4] px-3.5 py-2 rounded-b-md flex items-center justify-between text-xs">
+                <div class="flex items-center gap-3">
+                  <span id="playerCounter" class="font-semibold tracking-wide">1 / 7</span>
+                  <span class="hidden sm:inline text-[#C5D1CA]">Klavye ok tuşları (← / →) veya kaydırma ile gezinebilirsiniz</span>
+                </div>
+                <button id="fullscreenBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-forestDark hover:bg-[#294B3B] text-white transition-colors" title="Tam ekran">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  </svg>
+                  <span>Tam Ekran</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thumbnail Strip -->
+          <div id="thumbStrip" class="thumb-strip mt-3.5 flex gap-2 overflow-x-auto pb-1.5">
+            <!-- Thumbnails rendered dynamically -->
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="mt-3 pt-3 border-t border-borderWarm flex items-center justify-between gap-2">
+            <button id="prevSlideBtn" type="button" class="px-3.5 py-2 rounded-md border border-borderWarm bg-cream hover:bg-[#EFECE5] text-ink text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              ← Önceki slayt
+            </button>
+            <span id="bottomCounter" class="text-sm font-semibold text-muted">1 / 7</span>
+            <button id="nextSlideBtn" type="button" class="px-4 py-2 rounded-md bg-forest hover:bg-forestDark text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              Sonraki slayt →
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (~38% -> 5/12): 3 Explanation Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Card 1: What to put on the slide -->
+          <div class="bg-cream border border-borderWarm rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-forest text-white px-4 py-2.5 font-serif text-sm font-bold">
+              PowerPoint slaytına ne koymalıyım?
+            </div>
+            <div class="p-4">
+              <ul id="panelPutList" class="space-y-1.5 text-sm text-ink list-disc pl-4 marker:text-burgundy">
+                <!-- Dynamic -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 2: What to say in Latvian -->
+          <div class="bg-cream border border-borderWarm rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-forest text-white px-4 py-2.5 font-serif text-sm font-bold">
+              Sınıfta Letonca ne söylemeliyim?
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="bg-burgundySoft border-l-4 border-burgundy rounded-r px-3.5 py-2.5">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-burgundy mb-0.5">Ana Cümle</div>
+                <p id="panelMainLatvian" class="font-serif font-bold text-ink text-base"></p>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-muted mb-1.5">Ek olarak söyleyebileceğin basit cümleler:</div>
+                <ul id="panelExtraLatvian" class="space-y-1.5 text-sm text-ink list-disc pl-4 marker:text-forest">
+                  <!-- Dynamic -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Turkish Translations -->
+          <div class="bg-cream border border-borderWarm rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-forest text-white px-4 py-2.5 font-serif text-sm font-bold">
+              Söylediğim cümlelerin Türkçe karşılığı nedir?
+            </div>
+            <div class="p-4">
+              <ul id="panelTurkishList" class="space-y-2 text-sm text-ink">
+                <!-- Dynamic -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 3. HOCANIN ORİJİNAL ÖRNEK SLAYTI ================= -->
+    <section id="hocanin-ornegi" class="scroll-mt-20 pt-4 border-t border-borderWarm space-y-5">
+      <h2 class="text-xl sm:text-2xl font-bold text-ink pl-3.5 border-l-4 border-burgundy">
+        Hocanın Derste Gösterdiği Örnek
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Faithful Representation of Teacher's Slide (image_19ace4.jpg) -->
+        <div class="lg:col-span-7 bg-white border border-borderWarm rounded-lg p-4 sm:p-5 shadow-sm">
+          <div class="aspect-[4/3] w-full bg-white border border-gray-200 rounded p-3 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+            <div class="text-center font-sans text-lg sm:text-2xl font-normal text-black tracking-tight">
+              7.1. Prezentācija „Mana valsts”.
+            </div>
+            <!-- Illustrated Latvia Map SVG -->
+            <div class="flex-1 mt-2 relative border border-[#D4CBB8] rounded overflow-hidden bg-[#E5DEC9]">
+              <svg viewBox="0 0 800 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Letonya resimli harita örneği">
+                <!-- Sea -->
+                <rect x="0" y="0" width="800" height="500" fill="#8FB5D1" />
+                <!-- Neighboring land (Estonia, Russia, Belarus, Lithuania) -->
+                <path d="M400,0 L800,0 L800,500 L50,500 L50,360 L150,350 L250,340 L380,350 L480,360 L600,420 L680,450 L750,320 L700,150 L600,90 L420,90 Z" fill="#E8DEC8" />
+                <text x="580" y="55" font-size="14" font-weight="600" fill="#8C7B65" font-family="Inter, sans-serif">IGAUNIJA</text>
+                <text x="720" y="65" font-size="14" font-weight="600" fill="#8C7B65" font-family="Inter, sans-serif">KRIEVIJA</text>
+                <text x="410" y="475" font-size="14" font-weight="600" fill="#8C7B65" font-family="Inter, sans-serif">LIETUVA</text>
+                <text x="640" y="475" font-size="14" font-weight="600" fill="#8C7B65" font-family="Inter, sans-serif">BALTKRIEVIJA</text>
+                <text x="20" y="210" font-size="13" font-weight="600" fill="#3B698C" font-family="Inter, sans-serif">BALTIJAS</text>
+                <text x="25" y="226" font-size="13" font-weight="600" fill="#3B698C" font-family="Inter, sans-serif">JŪRA</text>
+                <text x="275" y="160" font-size="13" font-weight="600" fill="#3B698C" font-family="Inter, sans-serif">RĪGAS JŪRAS LĪCIS</text>
+
+                <!-- Latvia Silhouette -->
+                <path d="M160,120 C190,100 225,105 240,145 C255,185 275,245 325,255 C365,260 390,220 395,165 C400,120 430,80 480,75 C540,70 610,95 660,125 C695,145 715,195 705,245 C695,295 720,340 695,385 C670,425 605,435 555,415 C515,398 485,355 430,350 C365,345 315,355 250,350 C185,345 120,365 85,340 C65,320 75,250 100,195 C120,150 140,130 160,120 Z" fill="#9AC27A" stroke="#4D6E37" stroke-width="2.5" />
+
+                <!-- Mini trees / cultural dots on Latvia -->
+                <circle cx="170" cy="210" r="6" fill="#527D39" />
+                <circle cx="210" cy="260" r="7" fill="#527D39" />
+                <circle cx="460" cy="170" r="7" fill="#527D39" />
+                <circle cx="530" cy="230" r="6" fill="#527D39" />
+                <circle cx="610" cy="280" r="7" fill="#527D39" />
+                <circle cx="580" cy="160" r="6" fill="#527D39" />
+
+                <!-- Cities -->
+                <g font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#1F2421">
+                  <!-- Riga -->
+                  <circle cx="355" cy="255" r="6" fill="#9E3039" stroke="#FFF" stroke-width="2" />
+                  <text x="342" y="275" font-size="14">RĪGA</text>
+                  <!-- Jurmala -->
+                  <circle cx="315" cy="255" r="4" fill="#1F2421" />
+                  <text x="278" y="245" font-size="11">JŪRMALA</text>
+                  <!-- Ventspils -->
+                  <circle cx="115" cy="180" r="4" fill="#1F2421" />
+                  <text x="68" y="170" font-size="11">VENTSPILS</text>
+                  <!-- Liepaja -->
+                  <circle cx="80" cy="310" r="4" fill="#1F2421" />
+                  <text x="20" y="314" font-size="11">LIEPĀJA</text>
+                  <!-- Daugavpils -->
+                  <circle cx="620" cy="400" r="4" fill="#1F2421" />
+                  <text x="580" y="418" font-size="11">DAUGAVPILS</text>
+                  <!-- Valmiera -->
+                  <circle cx="475" cy="135" r="4" fill="#1F2421" />
+                  <text x="455" y="125" font-size="11">VALMIERA</text>
+                </g>
+
+                <!-- Map Title Top Left -->
+                <text x="35" y="55" font-size="22" font-weight="800" fill="#FFFFFF" font-family="Inter, sans-serif">Iedvesmas zeme</text>
+                <text x="65" y="88" font-size="30" font-weight="800" fill="#FFFFFF" font-family="Inter, sans-serif">LATVIJA</text>
+                <text x="95" y="108" font-size="12" font-weight="600" fill="#E8F1F8" font-family="Inter, sans-serif">BILŽU KARTE</text>
+
+                <!-- Latvian Flag Bottom Left -->
+                <g transform="translate(20, 385) rotate(-5)">
+                  <rect x="0" y="0" width="145" height="90" fill="#9E3039" rx="3" />
+                  <rect x="0" y="36" width="145" height="18" fill="#FFFFFF" />
+                </g>
+
+                <!-- Stork silhouette -->
+                <g transform="translate(410, 410)">
+                  <path d="M10,30 Q25,10 45,25 Q30,35 10,30 Z" fill="#FFFFFF" stroke="#222" stroke-width="1.2" />
+                  <path d="M38,24 L52,20" stroke="#D9534F" stroke-width="2" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <p class="mt-2.5 text-xs text-muted text-center">
+            Hocanın derste gösterdiği “7.1. Prezentācija „Mana valsts”.” örnek açılış slaytının temsili görünümü.
+          </p>
+        </div>
+
+        <!-- Analysis & How to Adapt -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-cream border border-borderWarm rounded-lg p-5 space-y-2.5">
+            <h3 class="font-serif font-bold text-forest text-base">Bu slaytta ne dikkat çekiyor?</h3>
+            <ul class="space-y-2 text-sm text-ink list-disc pl-4 marker:text-burgundy">
+              <li>Slaytta uzun paragraflar veya karmaşık metin kutuları yok.</li>
+              <li>Başlık son derece sade ve net: yalnızca sunumun adı yer alıyor.</li>
+              <li>Ülkenin resimli haritası, şehirleri ve bayrağı tek bakışta anlaşılacak şekilde büyükçe yerleştirilmiş.</li>
+            </ul>
+          </div>
+
+          <div class="bg-cream border border-borderWarm rounded-lg p-5 space-y-2.5">
+            <h3 class="font-serif font-bold text-forest text-base">Kendi sunumuna nasıl uyarlamalısın?</h3>
+            <ul class="space-y-2 text-sm text-ink list-disc pl-4 marker:text-forest">
+              <li>İlk slayta Türkiye’nin büyük ve okunaklı bir haritasını, yanına Türk bayrağını koy.</li>
+              <li>Ekrana uzun cümleler yazmak yerine harita üzerinden Ankara, İstanbul gibi şehirleri göstererek kısa Letonca cümlelerle konuş.</li>
+              <li>Diğer slaytlarda da aynı sadeliği koru: büyük görsel + birkaç kelimelik Letonca etiket.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ESSAY BÖLÜMÜ ("Eseja — Es") ================= -->
+    <section id="essay" class="scroll-mt-20 pt-4 border-t border-borderWarm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <h2 class="text-xl sm:text-2xl font-bold text-ink pl-3.5 border-l-4 border-burgundy">
+          Eseja — Es
+        </h2>
+        <span class="text-xs font-medium text-muted bg-cream border border-borderWarm px-3 py-1 rounded">
+          Teslim ve Sözlü Sunum: 14 Ocak 2027 • En az 15 cümle
+        </span>
+      </div>
+
+      <!-- Top 2 Guide Tables -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- A) 5 Mandatory Patterns -->
+        <div class="lg:col-span-5 bg-white border border-borderWarm rounded-lg overflow-hidden shadow-sm">
+          <div class="bg-forest text-white px-4 py-3 font-serif text-sm font-bold">
+            Hocanın Tahtada Verdiği 5 Zorunlu Kalıp
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-cream text-muted text-xs uppercase border-b border-borderWarm">
+                <tr>
+                  <th class="px-3.5 py-2.5 w-10">#</th>
+                  <th class="px-3.5 py-2.5">Letonca Kalıp</th>
+                  <th class="px-3.5 py-2.5">Türkçe Karşılığı</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borderWarm text-ink">
+                <tr>
+                  <td class="px-3.5 py-2.5 font-semibold text-burgundy">1</td>
+                  <td class="px-3.5 py-2.5 font-medium">Mani sauc ...</td>
+                  <td class="px-3.5 py-2.5 text-muted">Benim adım ...</td>
+                </tr>
+                <tr class="bg-cream/50">
+                  <td class="px-3.5 py-2.5 font-semibold text-burgundy">2</td>
+                  <td class="px-3.5 py-2.5 font-medium">Es esmu no ...</td>
+                  <td class="px-3.5 py-2.5 text-muted">Ben ...'danım / ...'lıyım.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5 font-semibold text-burgundy">3</td>
+                  <td class="px-3.5 py-2.5 font-medium">Es studēju ...</td>
+                  <td class="px-3.5 py-2.5 text-muted">Ben ... okuyorum.</td>
+                </tr>
+                <tr class="bg-cream/50">
+                  <td class="px-3.5 py-2.5 font-semibold text-burgundy">4</td>
+                  <td class="px-3.5 py-2.5 font-medium">Mana adrese ir ...</td>
+                  <td class="px-3.5 py-2.5 text-muted">Benim adresim ...</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5 font-semibold text-burgundy">5</td>
+                  <td class="px-3.5 py-2.5 font-medium">Mans telefona numurs ir ...</td>
+                  <td class="px-3.5 py-2.5 text-muted">Benim telefon numaram ...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- B) 10 Optional Example Sentences with Checkboxes -->
+        <div class="lg:col-span-7 bg-white border border-borderWarm rounded-lg overflow-hidden shadow-sm">
+          <div class="bg-forest text-white px-4 py-3 font-serif text-sm font-bold flex items-center justify-between">
+            <span>Eklenebilecek 10 Örnek Cümle</span>
+            <span class="text-xs font-sans font-normal text-[#D6CFC2]">Önizlemeye dahil etmek için işaretleyin</span>
+          </div>
+          <div class="px-4 py-2.5 bg-burgundySoft/70 border-b border-borderWarm text-xs text-ink">
+            <strong>Not:</strong> Bu cümleler zorunlu değildir; kendi bilgilerinize göre değiştirebilir, çıkarabilir veya yenilerini ekleyebilirsiniz.
+          </div>
+          <div id="optionalSentencesList" class="divide-y divide-borderWarm text-sm">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Essay Builder & Paper Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Personal Info Form -->
+        <div class="lg:col-span-5 bg-cream border border-borderWarm rounded-lg p-5 space-y-4">
+          <h3 class="font-serif font-bold text-ink text-base border-b border-borderWarm pb-2">
+            Kendi Bilgilerinle Dene
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <label for="inpName" class="block text-xs font-semibold text-muted mb-1">Adın (Mani sauc ...)</label>
+              <input id="inpName" type="text" value="Ahmet" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label for="inpCountry" class="block text-xs font-semibold text-muted mb-1">Ülke (Es esmu no ...)</label>
+              <input id="inpCountry" type="text" value="Turcijas" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="inpMajor" class="block text-xs font-semibold text-muted mb-1">Bölüm (Es studēju ...)</label>
+              <input id="inpMajor" type="text" value="datorzinātnes" placeholder="datorzinātnes / inženierzinātnes" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="inpAddress" class="block text-xs font-semibold text-muted mb-1">Adres (Mana adrese ir ...)</label>
+              <input id="inpAddress" type="text" value="Ķīpsalas iela 6, Rīga" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label for="inpPhone" class="block text-xs font-semibold text-muted mb-1">Telefon</label>
+              <input id="inpPhone" type="text" value="+371 20000000" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label for="inpAge" class="block text-xs font-semibold text-muted mb-1">Yaş (Letonca yazı/sayı)</label>
+              <input id="inpAge" type="text" value="deviņpadsmit" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label for="inpGender" class="block text-xs font-semibold text-muted mb-1">Öğrenci Formu</label>
+              <select id="inpGender" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest">
+                <option value="students">students (erkek)</option>
+                <option value="studente">studente (kadın)</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpCity" class="block text-xs font-semibold text-muted mb-1">Memleket (Es esmu no ...)</label>
+              <input id="inpCity" type="text" value="Ankaras" class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="inpCustom" class="block text-xs font-semibold text-muted mb-1">Ek Serbest Letonca Cümleler (isteğe bağlı, her satır 1 cümle)</label>
+              <textarea id="inpCustom" rows="2" placeholder="Örn: Man patīk futbols." class="w-full px-3 py-2 bg-white border border-borderWarm rounded focus:outline-none focus:border-forest"></textarea>
+            </div>
+          </div>
+
+          <!-- Privacy Notice -->
+          <div class="bg-white border border-borderWarm rounded p-3 text-xs text-muted leading-relaxed">
+            <strong class="text-ink">Gizlilik:</strong> Buraya yazdığınız bilgiler yalnızca tarayıcınızda anlık önizleme oluşturur; hiçbir sunucuya gönderilmez ve kalıcı olarak saklanmaz.
+          </div>
+        </div>
+
+        <!-- Right: Paper Document Preview -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="essay-paper rounded-lg p-6 sm:p-8 min-h-[340px] flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-center text-ink mb-5 pb-3 border-b border-borderWarm">
+                Es
+              </h3>
+              <p id="essayPreviewText" class="font-serif text-[15px] sm:text-base leading-relaxed text-ink whitespace-pre-line">
+                <!-- Live generated Latvian essay -->
+              </p>
+
+              <!-- Optional Turkish Translation Box -->
+              <div id="essayTurkishBox" class="hidden mt-5 pt-4 border-t border-dashed border-borderWarm">
+                <div class="text-xs font-semibold uppercase tracking-wider text-burgundy mb-1.5">Türkçe Karşılığı</div>
+                <p id="essayTurkishText" class="text-sm leading-relaxed text-muted"></p>
+              </div>
+            </div>
+
+            <!-- Live Sentence Counter & Actions -->
+            <div class="mt-6 pt-4 border-t border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div id="sentenceCounterBadge" class="text-xs font-semibold px-3 py-1.5 rounded bg-[#EAF2EE] text-forest border border-[#C6DDD1]">
+                15 / 15 cümle — Asgari hedef tamamlandı
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="toggleEssayTrBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded border border-borderWarm bg-cream hover:bg-[#EFECE5] text-ink transition-colors">
+                  Türkçe Çevirisini Göster
+                </button>
+                <button id="copyEssayBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded bg-forest hover:bg-forestDark text-white transition-colors">
+                  Metni Kopyala
+                </button>
+                <button id="resetEssayBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded border border-borderWarm bg-white hover:bg-cream text-muted transition-colors">
+                  Örnek Değerlere Sıfırla
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. DERS KURALLARI VE BEKLENTİLER ================= -->
+    <section id="kurallar" class="scroll-mt-20 pt-4 border-t border-borderWarm space-y-5">
+      <h2 class="text-xl sm:text-2xl font-bold text-ink pl-3.5 border-l-4 border-burgundy">
+        Ders Kuralları ve Beklentiler
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Column 1: Definite Requirements -->
+        <div class="bg-white border border-borderWarm rounded-lg overflow-hidden shadow-sm">
+          <div class="bg-forest text-white px-5 py-3 font-serif font-bold text-base">
+            Kesin Gereksinimler
+          </div>
+          <ul class="p-5 space-y-2.5 text-sm text-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Zorunlu ders katılımı.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Bütün ev ödevlerinin tamamlanması.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Ülkenin haritasını, sembollerini, başkentini, mevsimlerini, gezilecek yerlerini ve bayramlarını anlatan sunum.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Akıcı okuma ve doğru telaffuz.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>En az 15 cümlelik essay ve sözlü sunumu.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Unconfirmed Topics -->
+        <div class="bg-white border border-borderWarm rounded-lg overflow-hidden shadow-sm">
+          <div class="bg-burgundy text-white px-5 py-3 font-serif font-bold text-base">
+            Henüz Kesinleşmemiş Konular
+          </div>
+          <div class="p-5 space-y-3">
+            <ul class="space-y-2.5 text-sm text-ink">
+              <li class="flex items-start gap-2.5">
+                <span class="text-burgundy font-bold mt-0.5">•</span>
+                <span>Slayt sayısı.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-burgundy font-bold mt-0.5">•</span>
+                <span>Sunum süresi.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-burgundy font-bold mt-0.5">•</span>
+                <span>Ezber zorunluluğu.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-burgundy font-bold mt-0.5">•</span>
+                <span>Essay'in dosya formatı.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-burgundy font-bold mt-0.5">•</span>
+                <span>Ayrı bir yazılı final sınavı.</span>
+              </li>
+            </ul>
+            <p class="pt-3 border-t border-borderWarm text-xs text-muted">
+              Hoca bu konularda kesin kural açıklamamıştır; derste veya e-posta ile teyit edilmelidir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Integrity Box -->
+      <div class="bg-cream border border-borderWarm rounded-lg p-5">
+        <h3 class="font-serif font-bold text-ink text-sm mb-1.5">Akademik Dürüstlük ve Yapay Zekâ Kullanımı</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Sözlük veya yapay zekâ araçları kelime kontrolü ve telaffuz pratiği için yardımcı olabilir; ancak karmaşık metinler kopyalamak yerine kendi anlayabildiğiniz, sınıfta akıcı okuyabileceğiniz basit ve doğru Letonca cümleler kurmanız hem akademik dürüstlük hem de sözlü sunum başarınız için en doğru yoldur.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 6. HAZIRLIK KONTROL LİSTESİ ================= -->
+    <section id="kontrol-listesi" class="scroll-mt-20 pt-4 border-t border-borderWarm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-xl sm:text-2xl font-bold text-ink pl-3.5 border-l-4 border-burgundy">
+          Hazırlık Kontrol Listesi
+        </h2>
+        <button id="resetChecklistBtn" type="button" class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium rounded border border-borderWarm bg-white hover:bg-cream text-muted transition-colors">
+          Listeyi Sıfırla
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="bg-white border border-borderWarm rounded-lg p-4 shadow-sm">
+        <div class="flex items-center justify-between text-sm font-medium mb-2">
+          <span class="text-ink">Genel Hazırlık Durumu</span>
+          <span id="progressText" class="text-forest font-semibold">0 / 10 tamamlandı (%0)</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#EAE6DD] rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-forest transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- 3 Checklist Groups -->
+      <div id="checklistContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="mt-12 bg-forest text-[#D6CFC2] py-6 border-t border-forestDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div>RTU Letonca Final Rehberi — Türk Öğrenciler İçin Çalışma Kaynağı</div>
+      <div>7 Ocak 2027 (Mana valsts) • 14 Ocak 2027 (Eseja “Es”)</div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* ============================================================
+       1. MOBILE MENU TOGGLE
+    ============================================================ */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    /* ============================================================
+       2. SVG HELPER TEMPLATES (ZERO BROKEN IMAGES GUARANTEE)
+    ============================================================ */
+    const TURKISH_FLAG_SVG = `
+      <svg viewBox="0 0 1200 800" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Türk Bayrağı">
+        <rect width="1200" height="800" fill="#E30A17"/>
+        <circle cx="425" cy="400" r="200" fill="#FFFFFF"/>
+        <circle cx="475" cy="400" r="160" fill="#E30A17"/>
+        <polygon fill="#FFFFFF" points="583.334,400 764.235,458.779 652.431,304.894 652.431,495.106 764.235,341.221"/>
+      </svg>
+    `;
+
+    const TURKEY_MAP_SVG = `
+      <svg viewBox="0 0 760 400" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Türkiye Haritası">
+        <!-- Seas -->
+        <rect width="760" height="400" fill="#DCE9F2" rx="6"/>
+        <text x="340" y="45" font-size="13" font-weight="600" fill="#5A82A1" letter-spacing="2" font-family="Inter, sans-serif">MELNĀ JŪRA</text>
+        <text x="200" y="375" font-size="13" font-weight="600" fill="#5A82A1" letter-spacing="2" font-family="Inter, sans-serif">VIDUSJŪRA</text>
+        <text x="14" y="230" font-size="11" font-weight="600" fill="#5A82A1" font-family="Inter, sans-serif">EGEJAS</text>
+        <text x="18" y="244" font-size="11" font-weight="600" fill="#5A82A1" font-family="Inter, sans-serif">JŪRA</text>
+
+        <!-- Thrace (Trakya) -->
+        <path d="M55,82 L120,76 L146,108 L138,122 L100,126 L70,136 L58,118 Z" fill="#C97343" stroke="#7A3E1D" stroke-width="2"/>
+
+        <!-- Anatolia (Anadolu) -->
+        <path d="M154,116 L210,104 L285,84 L365,78 L455,95 L545,98 L635,84 L688,108 L712,158 L704,225 L678,266 L615,274 L550,278 L485,292 L456,326 L432,322 L434,296 L390,308 L330,320 L265,305 L210,318 L155,302 L106,295 L88,255 L92,205 L78,162 L115,134 Z" fill="#D48452" stroke="#7A3E1D" stroke-width="2"/>
+
+        <!-- Subtle topographic relief accents -->
+        <path d="M220,255 Q310,235 400,260" fill="none" stroke="#B56537" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <path d="M470,155 Q560,135 650,165" fill="none" stroke="#B56537" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+        <!-- Country Name -->
+        <text x="375" y="218" text-anchor="middle" font-size="36" font-style="italic" font-weight="700" fill="#FFFFFF" font-family="Merriweather, serif" opacity="0.92">Turcija</text>
+
+        <!-- City Markers -->
+        <!-- İstanbul -->
+        <g transform="translate(148, 114)">
+          <circle r="5.5" fill="#7D222D" stroke="#FFF" stroke-width="2"/>
+          <rect x="-32" y="-27" width="66" height="19" rx="3" fill="#FFF" stroke="#DDD7CC"/>
+          <text x="1" y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2421" font-family="Inter, sans-serif">Stambula</text>
+        </g>
+        <!-- Ankara -->
+        <g transform="translate(298, 166)">
+          <circle r="6.5" fill="#7D222D" stroke="#FFF" stroke-width="2"/>
+          <rect x="-28" y="-28" width="56" height="19" rx="3" fill="#7D222D"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="Inter, sans-serif">Ankara</text>
+        </g>
+        <!-- İzmir -->
+        <g transform="translate(94, 224)">
+          <circle r="5" fill="#1E382C" stroke="#FFF" stroke-width="2"/>
+          <rect x="-22" y="-26" width="44" height="18" rx="3" fill="#FFF" stroke="#DDD7CC"/>
+          <text x="0" y="-13" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2421" font-family="Inter, sans-serif">Izmira</text>
+        </g>
+        <!-- Antalya -->
+        <g transform="translate(226, 294)">
+          <circle r="5" fill="#1E382C" stroke="#FFF" stroke-width="2"/>
+          <rect x="-28" y="8" width="56" height="18" rx="3" fill="#FFF" stroke="#DDD7CC"/>
+          <text x="0" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2421" font-family="Inter, sans-serif">Antālija</text>
+        </g>
+        <!-- Adana -->
+        <g transform="translate(410, 286)">
+          <circle r="5" fill="#1E382C" stroke="#FFF" stroke-width="2"/>
+          <rect x="-24" y="8" width="48" height="18" rx="3" fill="#FFF" stroke="#DDD7CC"/>
+          <text x="0" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2421" font-family="Inter, sans-serif">Adana</text>
+        </g>
+        <!-- Kapadokya -->
+        <g transform="translate(382, 232)">
+          <circle r="4.5" fill="#1E382C" stroke="#FFF" stroke-width="1.5"/>
+          <text x="8" y="4" font-size="10" font-weight="600" fill="#FAF8F4" font-family="Inter, sans-serif">Kapadokija</text>
+        </g>
+      </svg>
+    `;
+
+    // Fallback SVG illustrations for photos (never broken!)
+    const FALLBACK_SVGS = {
+      anitkabir: `
+        <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="240" fill="#CFE0EE"/>
+          <rect y="175" width="400" height="65" fill="#C9BEA9"/>
+          <!-- Steps -->
+          <rect x="75" y="160" width="250" height="15" fill="#D9CEB8" stroke="#B8AA92"/>
+          <rect x="90" y="148" width="220" height="12" fill="#E3D9C6" stroke="#B8AA92"/>
+          <!-- Mausoleum Main Hall -->
+          <rect x="105" y="78" width="190" height="70" fill="#E8DFCE" stroke="#B3A48B" stroke-width="1.5"/>
+          <rect x="98" y="68" width="204" height="12" fill="#DFD3BE" stroke="#B3A48B"/>
+          <!-- Colonnade -->
+          <g fill="#C9BC9F">
+            <rect x="118" y="84" width="10" height="64"/><rect x="142" y="84" width="10" height="64"/>
+            <rect x="166" y="84" width="10" height="64"/><rect x="190" y="84" width="10" height="64"/>
+            <rect x="214" y="84" width="10" height="64"/><rect x="238" y="84" width="10" height="64"/>
+            <rect x="262" y="84" width="10" height="64"/>
+          </g>
+          <!-- Flagpole -->
+          <line x1="50" y1="55" x2="50" y2="175" stroke="#6E6659" stroke-width="2.5"/>
+          <rect x="50" y="58" width="28" height="18" fill="#E30A17"/>
+        </svg>`,
+      ankara: `
+        <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="240" fill="#D8E5EE"/>
+          <path d="M0,185 Q120,145 240,170 T400,160 L400,240 L0,240 Z" fill="#B5BFA8"/>
+          <!-- Atakule Tower -->
+          <rect x="194" y="55" width="12" height="135" fill="#E6E1D8" stroke="#9C9588"/>
+          <ellipse cx="200" cy="68" rx="28" ry="11" fill="#D4CDC1" stroke="#8C8578"/>
+          <rect x="197" y="34" width="6" height="22" fill="#9C9588"/>
+          <!-- City skyline -->
+          <rect x="40" y="135" width="32" height="55" fill="#C9C2B6"/>
+          <rect x="80" y="120" width="28" height="70" fill="#B8B0A3"/>
+          <rect x="120" y="142" width="36" height="48" fill="#D1C9BC"/>
+          <rect x="260" y="128" width="34" height="62" fill="#C2BAA9"/>
+          <rect x="305" y="140" width="42" height="50" fill="#B5ADA0"/>
+        </svg>`,
+      kapadokya: `
+        <svg viewBox="0 0 320 200" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#F2D7B6"/>
+          <path d="M0,150 Q80,120 160,145 T320,135 L320,200 L0,200 Z" fill="#D4A373"/>
+          <!-- Fairy Chimneys -->
+          <polygon points="55,175 70,115 85,175" fill="#C18C5D"/>
+          <ellipse cx="70" cy="115" rx="9" ry="5" fill="#9C6644"/>
+          <polygon points="225,180 245,108 265,180" fill="#C18C5D"/>
+          <ellipse cx="245" cy="108" rx="11" ry="6" fill="#9C6644"/>
+          <!-- Hot Air Balloons -->
+          <circle cx="115" cy="65" r="18" fill="#7D222D"/>
+          <rect x="111" y="85" width="8" height="6" fill="#5C4033"/>
+          <circle cx="185" cy="48" r="14" fill="#1E382C"/>
+          <rect x="182" y="64" width="6" height="5" fill="#5C4033"/>
+          <circle cx="245" cy="70" r="11" fill="#D97706"/>
+        </svg>`,
+      istanbul: `
+        <svg viewBox="0 0 320 200" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#D9E6F2"/>
+          <rect y="145" width="320" height="55" fill="#6E99BA"/>
+          <!-- Mosque Silhouette -->
+          <path d="M85,145 L85,110 Q135,68 185,110 L185,145 Z" fill="#46525C"/>
+          <rect x="65" y="65" width="6" height="80" fill="#3B454E"/>
+          <polygon points="65,65 68,52 71,65" fill="#3B454E"/>
+          <rect x="198" y="65" width="6" height="80" fill="#3B454E"/>
+          <polygon points="198,65 201,52 204,65" fill="#3B454E"/>
+          <!-- Bosphorus Bridge hint -->
+          <path d="M225,145 L225,95 M295,145 L295,95 M215,125 L315,125" stroke="#5A6670" stroke-width="2.5"/>
+          <path d="M225,98 Q260,125 295,98" fill="none" stroke="#5A6670" stroke-width="1.5"/>
+        </svg>`,
+      pamukkale: `
+        <svg viewBox="0 0 320 200" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#CFE4F2"/>
+          <!-- White Travertine Terraces -->
+          <path d="M0,115 Q90,95 190,112 T320,105 L320,200 L0,200 Z" fill="#F8F9FA"/>
+          <ellipse cx="95" cy="128" rx="52" ry="12" fill="#89C4E1" stroke="#E2E8F0" stroke-width="3"/>
+          <ellipse cx="215" cy="142" rx="64" ry="14" fill="#89C4E1" stroke="#E2E8F0" stroke-width="3"/>
+          <ellipse cx="130" cy="172" rx="72" ry="16" fill="#74B9DB" stroke="#E2E8F0" stroke-width="3"/>
+        </svg>`,
+      spring: `
+        <svg viewBox="0 0 280 120" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="120" fill="#DCEEF8"/>
+          <circle cx="235" cy="28" r="14" fill="#F4C44E"/>
+          <path d="M0,85 Q90,65 180,82 T280,75 L280,120 L0,120 Z" fill="#7FB069"/>
+          <circle cx="65" cy="95" r="5" fill="#E86A92"/><circle cx="115" cy="100" r="5" fill="#F7E733"/><circle cx="185" cy="96" r="5" fill="#E86A92"/>
+        </svg>`,
+      summer: `
+        <svg viewBox="0 0 280 120" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="120" fill="#BFE2F7"/>
+          <circle cx="225" cy="30" r="18" fill="#F59E0B"/>
+          <rect y="75" width="280" height="25" fill="#2B82B8"/>
+          <rect y="98" width="280" height="22" fill="#E8D1A7"/>
+        </svg>`,
+      autumn: `
+        <svg viewBox="0 0 280 120" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="120" fill="#DFE3E8"/>
+          <path d="M0,88 Q100,72 280,85 L280,120 L0,120 Z" fill="#C47D3B"/>
+          <rect x="70" y="58" width="8" height="35" fill="#6E472B"/>
+          <circle cx="74" cy="52" r="18" fill="#D97724"/>
+          <rect x="190" y="62" width="7" height="30" fill="#6E472B"/>
+          <circle cx="193" cy="56" r="15" fill="#B84A27"/>
+        </svg>`,
+      winter: `
+        <svg viewBox="0 0 280 120" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="120" fill="#CFDCE6"/>
+          <polygon points="30,105 95,38 160,105" fill="#8FA4B5"/>
+          <polygon points="75,59 95,38 115,59" fill="#FFFFFF"/>
+          <polygon points="130,105 205,45 275,105" fill="#7D93A6"/>
+          <polygon points="184,62 205,45 225,62" fill="#FFFFFF"/>
+          <rect y="98" width="280" height="22" fill="#F4F7FA"/>
+        </svg>`
+    };
+
+    // Helper for photo with instant SVG fallback
+    function renderPhotoWithFallback(imgUrl, altText, fallbackKey) {
+      return `
+        <div class="relative w-full h-full bg-[#EFECE5] overflow-hidden">
+          <img src="${imgUrl}" alt="${altText}" class="w-full h-full object-cover" loading="lazy"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div style="display:none;" class="w-full h-full">${FALLBACK_SVGS[fallbackKey]}</div>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       3. 7-SLIDE POWERPOINT SIMULATION DATA
+    ============================================================ */
+    const SLIDES = [
+      {
+        thumbTitle: '1. Turcija',
+        render: () => `
+          <div class="w-full h-full bg-[#FAF7F0] p-4 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-forest tracking-tight">Mana valsts – Turcija</h3>
+                <div class="h-1 w-20 bg-burgundy mt-1"></div>
+              </div>
+              <div class="w-16 sm:w-24 aspect-[3/2] border border-gray-300 shadow-sm shrink-0">
+                ${TURKISH_FLAG_SVG}
+              </div>
+            </div>
+            <div class="grid grid-cols-12 gap-3 items-center flex-1 mt-2 min-h-0">
+              <div class="col-span-8 h-full flex items-center">
+                ${TURKEY_MAP_SVG}
+              </div>
+              <div class="col-span-4 space-y-1.5 sm:space-y-2 text-[10px] sm:text-xs md:text-sm text-ink">
+                <div class="bg-white/90 border border-borderWarm rounded p-1.5 sm:p-2">
+                  <div class="font-bold text-burgundy">Galvaspilsēta:</div>
+                  <div>Ankara</div>
+                </div>
+                <div class="bg-white/90 border border-borderWarm rounded p-1.5 sm:p-2">
+                  <div class="font-bold text-burgundy">Lielākā pilsēta:</div>
+                  <div>Stambula</div>
+                </div>
+                <div class="bg-white/90 border border-borderWarm rounded p-1.5 sm:p-2">
+                  <div class="font-bold text-burgundy">Valoda:</div>
+                  <div>turku valoda</div>
+                </div>
+                <div class="bg-white/90 border border-borderWarm rounded p-1.5 sm:p-2">
+                  <div class="font-bold text-burgundy">Iedzīvotāji:</div>
+                  <div>apmēram 85 miljoni</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        put: [
+          'Ülkenin adı: Turcija',
+          'Büyük ve okunaklı Türkiye haritası (Ankara, İstanbul ve önemli şehirlerle)',
+          'Türk bayrağı görseli',
+          'Kısa temel bilgiler: başkent, en büyük şehir, dil ve nüfus'
+        ],
+        mainLatvian: 'Mana valsts ir Turcija.',
+        extraLatvian: [
+          'Turcija atrodas Eiropā un Āzijā.',
+          'Turcijā dzīvo apmēram 85 miljoni cilvēku.',
+          'Mēs runājam turku valodā.'
+        ],
+        turkish: [
+          { lv: 'Mana valsts ir Turcija.', tr: 'Benim ülkem Türkiye’dir.' },
+          { lv: 'Turcija atrodas Eiropā un Āzijā.', tr: 'Türkiye Avrupa ve Asya’da yer alır.' },
+          { lv: 'Turcijā dzīvo apmēram 85 miljoni cilvēku.', tr: 'Türkiye’de yaklaşık 85 milyon insan yaşar.' },
+          { lv: 'Mēs runājam turku valodā.', tr: 'Biz Türkçe konuşuruz.' }
+        ]
+      },
+      {
+        thumbTitle: '2. Simboli',
+        render: () => `
+          <div class="w-full h-full bg-[#FAF7F0] p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-forest">Valsts simboli</h3>
+              <div class="h-1 w-16 bg-burgundy mt-1"></div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 sm:gap-6 items-center flex-1 mt-2">
+              <div class="col-span-7 flex items-center justify-center">
+                <div class="w-full max-w-[300px] aspect-[3/2] shadow-md border border-gray-300">
+                  ${TURKISH_FLAG_SVG}
+                </div>
+              </div>
+              <div class="col-span-5 space-y-2.5 sm:space-y-3 text-xs sm:text-sm md:text-base text-ink">
+                <div class="bg-white border-l-4 border-burgundy p-2.5 sm:p-3 rounded-r shadow-sm">
+                  <div class="text-[10px] sm:text-xs uppercase font-bold text-muted">Krāsas</div>
+                  <div class="font-serif font-bold text-ink mt-0.5">Sarkans un balts</div>
+                </div>
+                <div class="bg-white border-l-4 border-forest p-2.5 sm:p-3 rounded-r shadow-sm">
+                  <div class="text-[10px] sm:text-xs uppercase font-bold text-muted">Simboli</div>
+                  <div class="font-serif font-bold text-ink mt-0.5">Pusmēness un zvaigzne</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        put: [
+          'Türk bayrağının büyük ve net bir görseli',
+          'Bayrağın renkleri: sarkans un balts (kırmızı ve beyaz)',
+          'Üzerindeki semboller: pusmēness un zvaigzne (hilal ve yıldız)'
+        ],
+        mainLatvian: 'Turcijas karogs ir sarkans un balts.',
+        extraLatvian: [
+          'Uz karoga ir pusmēness un zvaigzne.',
+          'Karogs ir svarīgs valsts simbols.'
+        ],
+        turkish: [
+          { lv: 'Turcijas karogs ir sarkans un balts.', tr: 'Türkiye bayrağı kırmızı ve beyazdır.' },
+          { lv: 'Uz karoga ir pusmēness un zvaigzne.', tr: 'Bayrağın üzerinde hilal ve yıldız vardır.' },
+          { lv: 'Karogs ir svarīgs valsts simbols.', tr: 'Bayrak önemli bir devlet sembolüdür.' }
+        ]
+      },
+      {
+        thumbTitle: '3. Ankara',
+        render: () => `
+          <div class="w-full h-full bg-[#FAF7F0] p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-forest">Galvaspilsēta – Ankara</h3>
+              <div class="h-1 w-16 bg-burgundy mt-1"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-5 flex-1 mt-3 min-h-0">
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col shadow-sm">
+                <div class="flex-1 min-h-0">
+                  ${renderPhotoWithFallback('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Anitkabir_2018.jpg/640px-Anitkabir_2018.jpg', 'Anıtkabir Ankara', 'anitkabir')}
+                </div>
+                <div class="p-2 sm:p-2.5 text-[10px] sm:text-xs font-semibold text-ink bg-white border-t border-borderWarm">
+                  Anitkabirs — Ataturka mauzolejs
+                </div>
+              </div>
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col shadow-sm">
+                <div class="flex-1 min-h-0">
+                  ${renderPhotoWithFallback('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Atakule_Ankara.jpg/640px-Atakule_Ankara.jpg', 'Ankara şehir manzarası', 'ankara')}
+                </div>
+                <div class="p-2 sm:p-2.5 text-[10px] sm:text-xs font-semibold text-ink bg-white border-t border-borderWarm">
+                  Turcijas galvaspilsēta ir Ankara
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        put: [
+          'Başkentin adı: Ankara',
+          'Anıtkabir ve Ankara şehir manzarası fotoğrafları',
+          'Kısa fotoğraf alt yazıları (uzun paragraf olmadan)'
+        ],
+        mainLatvian: 'Turcijas galvaspilsēta ir Ankara.',
+        extraLatvian: [
+          'Ankara ir liela pilsēta.',
+          'Ankarā atrodas Anitkabirs.'
+        ],
+        turkish: [
+          { lv: 'Turcijas galvaspilsēta ir Ankara.', tr: 'Türkiye’nin başkenti Ankara’dır.' },
+          { lv: 'Ankara ir liela pilsēta.', tr: 'Ankara büyük bir şehirdir.' },
+          { lv: 'Ankarā atrodas Anitkabirs.', tr: 'Ankara’da Anıtkabir bulunur.' }
+        ]
+      },
+      {
+        thumbTitle: '4. Gadalaiki',
+        render: () => `
+          <div class="w-full h-full bg-[#FAF7F0] p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg sm:text-2xl font-bold text-forest">Gadalaiki Turcijā</h3>
+              <div class="h-1 w-16 bg-burgundy mt-1"></div>
+            </div>
+            <div class="grid grid-cols-2 grid-rows-2 gap-2.5 sm:gap-3 flex-1 mt-2.5 min-h-0">
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col">
+                <div class="flex-1 min-h-0">${FALLBACK_SVGS.spring}</div>
+                <div class="px-2 py-1 text-[9px] sm:text-[11px] bg-white border-t border-borderWarm">
+                  <strong class="text-forest">Pavasaris:</strong> Pavasarī ir silts un zied puķes.
+                </div>
+              </div>
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col">
+                <div class="flex-1 min-h-0">${FALLBACK_SVGS.summer}</div>
+                <div class="px-2 py-1 text-[9px] sm:text-[11px] bg-white border-t border-borderWarm">
+                  <strong class="text-burgundy">Vasara:</strong> Vasarā ir ļoti karsts un saulains.
+                </div>
+              </div>
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col">
+                <div class="flex-1 min-h-0">${FALLBACK_SVGS.autumn}</div>
+                <div class="px-2 py-1 text-[9px] sm:text-[11px] bg-white border-t border-borderWarm">
+                  <strong class="text-burgundy">Rudens:</strong> Rudenī ir vēss un bieži līst lietus.
+                </div>
+              </div>
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col">
+                <div class="flex-1 min-h-0">${FALLBACK_SVGS.winter}</div>
+                <div class="px-2 py-1 text-[9px] sm:text-[11px] bg-white border-t border-borderWarm">
+                  <strong class="text-forest">Ziema:</strong> Ziemā ir auksts un kalnos snieg sniegs.
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        put: [
+          'Dört mevsimin her biri için ayrı bir görsel (2x2 düzen ideal)',
+          'Letonca mevsim adları: Pavasaris, Vasara, Rudens, Ziema',
+          'Her mevsimin altına hava durumunu anlatan tek ve kısa bir Letonca cümle'
+        ],
+        mainLatvian: 'Turcijā ir četri gadalaiki: pavasaris, vasara, rudens un ziema.',
+        extraLatvian: [
+          'Pavasarī ir silts un zied puķes.',
+          'Vasarā ir ļoti karsts un saulains.',
+          'Rudenī ir vēss un bieži līst lietus.',
+          'Ziemā ir auksts un kalnos snieg sniegs.'
+        ],
+        turkish: [
+          { lv: 'Turcijā ir četri gadalaiki: pavasaris, vasara, rudens un ziema.', tr: 'Türkiye’de dört mevsim vardır: ilkbahar, yaz, sonbahar ve kış.' },
+          { lv: 'Pavasarī ir silts un zied puķes.', tr: 'İlkbaharda hava ılıktır ve çiçekler açar.' },
+          { lv: 'Vasarā ir ļoti karsts un saulains.', tr: 'Yazın hava çok sıcak ve güneşlidir.' },
+          { lv: 'Rudenī ir vēss un bieži līst lietus.', tr: 'Sonbaharda hava serindir ve sık sık yağmur yağar.' },
+          { lv: 'Ziemā ir auksts un kalnos snieg sniegs.', tr: 'Kışın hava soğuktur ve dağlara kar yağar.' }
+        ]
+      },
+      {
+        thumbTitle: '5. Vietas',
+        render: () => `
+          <div class="w-full h-full bg-[#FAF7F0] p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg sm:text-2xl font-bold text-forest">Apskates vietas</h3>
+              <div class="h-1 w-16 bg-burgundy mt-1"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 flex-1 mt-3 min-h-0">
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col shadow-sm">
+                <div class="flex-1 min-h-0">
+                  ${renderPhotoWithFallback('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Cappadocia_balloons.jpg/640px-Cappadocia_balloons.jpg', 'Kapadokya', 'kapadokya')}
+                </div>
+                <div class="p-2 text-[9px] sm:text-xs bg-white border-t border-borderWarm">
+                  <div class="font-bold text-forest">Kapadokija</div>
+                  <div class="text-muted leading-tight mt-0.5">Gaisa baloni un klintis</div>
+                </div>
+              </div>
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col shadow-sm">
+                <div class="flex-1 min-h-0">
+                  ${renderPhotoWithFallback('https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Bosphorus_Bridge_2012.jpg/640px-Bosphorus_Bridge_2012.jpg', 'İstanbul', 'istanbul')}
+                </div>
+                <div class="p-2 text-[9px] sm:text-xs bg-white border-t border-borderWarm">
+                  <div class="font-bold text-forest">Stambula</div>
+                  <div class="text-muted leading-tight mt-0.5">Vēsturiska pilsēta</div>
+                </div>
+              </div>
+              <div class="bg-white border border-borderWarm rounded overflow-hidden flex flex-col shadow-sm">
+                <div class="flex-1 min-h-0">
+                  ${renderPhotoWithFallback('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Pamukkale_travertines.jpg/640px-Pamukkale_travertines.jpg', 'Pamukkale', 'pamukkale')}
+                </div>
+                <div class="p-2 text-[9px] sm:text-xs bg-white border-t border-borderWarm">
+                  <div class="font-bold text-forest">Pamukale</div>
+                  <div class="text-muted leading-tight mt-0.5">Baltās terases</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        put: [
+          'Türkiye’den 3 tanınmış yerin fotoğrafı: Kapadokya, İstanbul ve Pamukkale',
+          'Her fotoğrafın altında yerin Letonca adı ve 2–3 kelimelik kısa etiket'
+        ],
+        mainLatvian: 'Turcijā ir daudz skaistu apskates vietu.',
+        extraLatvian: [
+          'Kapadokija ir slavena ar gaisa baloniem un klintīm.',
+          'Stambula ir ļoti liela un vēsturiska pilsēta.',
+          'Pamukale ir pazīstama ar baltajām terasēm un termālajiem avotiem.'
+        ],
+        turkish: [
+          { lv: 'Turcijā ir daudz skaistu apskates vietu.', tr: 'Türkiye’de birçok güzel gezilecek yer vardır.' },
+          { lv: 'Kapadokija ir slavena ar gaisa baloniem un klintīm.', tr: 'Kapadokya sıcak hava balonları ve kayalıklarıyla ünlüdür.' },
+          { lv: 'Stambula ir ļoti liela un vēsturiska pilsēta.', tr: 'İstanbul çok büyük ve tarihi bir şehirdir.' },
+          { lv: 'Pamukale ir pazīstama ar baltajām terasēm un termālajiem avotiem.', tr: 'Pamukkale beyaz terasları ve termal kaynaklarıyla tanınır.' }
+        ]
+      },
+      {
+        thumbTitle: '6. Svētki',
+        render: () => `
+          <div class="w-full h-full bg-[#FAF7F0] p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg sm:text-2xl font-bold text-forest">Svētki Turcijā</h3>
+              <div class="h-1 w-16 bg-burgundy mt-1"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 flex-1 mt-3">
+              <!-- 29 Ekim -->
+              <div class="bg-white border border-borderWarm rounded p-2.5 sm:p-3.5 flex flex-col justify-between shadow-sm">
+                <div class="w-10 h-7 border border-gray-200">${TURKISH_FLAG_SVG}</div>
+                <div>
+                  <div class="text-[10px] sm:text-xs font-bold text-burgundy">29. oktobris</div>
+                  <div class="font-serif font-bold text-xs sm:text-sm text-ink mt-0.5">Republikas diena</div>
+                  <p class="text-[9px] sm:text-[11px] text-muted mt-1 leading-snug">Valsts svētki un svinības.</p>
+                </div>
+              </div>
+              <!-- 23 Nisan -->
+              <div class="bg-white border border-borderWarm rounded p-2.5 sm:p-3.5 flex flex-col justify-between shadow-sm">
+                <div class="w-9 h-9 rounded-full bg-burgundySoft flex items-center justify-center text-burgundy">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[10px] sm:text-xs font-bold text-burgundy">23. aprīlis</div>
+                  <div class="font-serif font-bold text-xs sm:text-sm text-ink mt-0.5">Nacionālās suverenitātes un bērnu diena</div>
+                  <p class="text-[9px] sm:text-[11px] text-muted mt-1 leading-snug">Svētki bērniem.</p>
+                </div>
+              </div>
+              <!-- Ramazan Bayramı -->
+              <div class="bg-white border border-borderWarm rounded p-2.5 sm:p-3.5 flex flex-col justify-between shadow-sm">
+                <div class="w-9 h-9 rounded-full bg-[#EAF2EE] flex items-center justify-center text-forest">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[10px] sm:text-xs font-bold text-forest">Datums mainās katru gadu</div>
+                  <div class="font-serif font-bold text-xs sm:text-sm text-ink mt-0.5">Ramazāna svētki</div>
+                  <p class="text-[9px] sm:text-[11px] text-muted mt-1 leading-snug">Tradicionāli ģimenes svētki.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        put: [
+          'Cumhuriyet Bayramı (29. oktobris) ve 23 Nisan (23. aprīlis) sabit tarihleriyle',
+          'Ramazan Bayramı için sabit gün yazmadan tarihinin her yıl değiştiğini belirtme (Datums mainās katru gadu)',
+          'Her bayram için sade bir simge veya kutlama görseli'
+        ],
+        mainLatvian: 'Turcijā ir svarīgi valsts un tradicionālie svētki.',
+        extraLatvian: [
+          '29. oktobrī mēs svinam Republikas dienu.',
+          '23. aprīlī ir Bērnu diena.',
+          'Ramazāna svētki ir ļoti svarīgi ģimenes svētki, un to datums katru gadu mainās.'
+        ],
+        turkish: [
+          { lv: 'Turcijā ir svarīgi valsts un tradicionālie svētki.', tr: 'Türkiye’de önemli resmi ve geleneksel bayramlar vardır.' },
+          { lv: '29. oktobrī mēs svinam Republikas dienu.', tr: '29 Ekim’de Cumhuriyet Bayramı’nı kutlarız.' },
+          { lv: '23. aprīlī ir Bērnu diena.', tr: '23 Nisan Çocuk Bayramı’dır.' },
+          { lv: 'Ramazāna svētki ir ļoti svarīgi ģimenes svētki, un to datums katru gadu mainās.', tr: 'Ramazan Bayramı çok önemli bir aile bayramıdır ve tarihi her yıl değişir.' }
+        ]
+      },
+      {
+        thumbTitle: '7. Paldies',
+        render: () => `
+          <div class="w-full h-full bg-[#FAF7F0] p-6 flex flex-col items-center justify-center text-center">
+            <div class="w-16 sm:w-20 aspect-[3/2] border border-gray-300 shadow-sm mb-4">
+              ${TURKISH_FLAG_SVG}
+            </div>
+            <h3 class="font-serif text-2xl sm:text-4xl font-bold text-forest">Paldies par uzmanību!</h3>
+            <div class="h-1 w-20 bg-burgundy my-3.5"></div>
+            <p class="font-serif text-sm sm:text-lg text-muted">Vai jums ir jautājumi?</p>
+          </div>
+        `,
+        put: [
+          'Sade bir teşekkür başlığı: Paldies par uzmanību!',
+          'İsteğe bağlı küçük bir bayrak veya ince ayırıcı çizgi',
+          'Alt satırda kısa soru daveti: Vai jums ir jautājumi?'
+        ],
+        mainLatvian: 'Paldies par uzmanību!',
+        extraLatvian: [
+          'Vai jums ir jautājumi?'
+        ],
+        turkish: [
+          { lv: 'Paldies par uzmanību!', tr: 'İlginiz için teşekkür ederim!' },
+          { lv: 'Vai jums ir jautājumi?', tr: 'Sorularınız var mı?' }
+        ]
+      }
+    ];
+
+    let currentSlideIndex = 0;
+    const pptStage = document.getElementById('pptStage');
+    const thumbStrip = document.getElementById('thumbStrip');
+    const playerCounter = document.getElementById('playerCounter');
+    const bottomCounter = document.getElementById('bottomCounter');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+    const panelPutList = document.getElementById('panelPutList');
+    const panelMainLatvian = document.getElementById('panelMainLatvian');
+    const panelExtraLatvian = document.getElementById('panelExtraLatvian');
+    const panelTurkishList = document.getElementById('panelTurkishList');
+    const pptModalTitle = document.getElementById('pptModalTitle');
+
+    function renderSlide(index) {
+      currentSlideIndex = Math.max(0, Math.min(SLIDES.length - 1, index));
+      const slide = SLIDES[currentSlideIndex];
+
+      // Update stage
+      pptStage.innerHTML = slide.render();
+
+      // Update counters & buttons
+      const counterStr = `${currentSlideIndex + 1} / ${SLIDES.length}`;
+      playerCounter.textContent = counterStr;
+      bottomCounter.textContent = counterStr;
+      pptModalTitle.textContent = `Slayt ${counterStr} — ${slide.thumbTitle}`;
+      prevSlideBtn.disabled = currentSlideIndex === 0;
+      nextSlideBtn.disabled = currentSlideIndex === SLIDES.length - 1;
+
+      // Update right explanation panels
+      panelPutList.innerHTML = slide.put.map(item => `<li>${item}</li>`).join('');
+      panelMainLatvian.textContent = slide.mainLatvian;
+      panelExtraLatvian.innerHTML = slide.extraLatvian.map(s => `<li>${s}</li>`).join('');
+      panelTurkishList.innerHTML = slide.turkish.map(pair => `
+        <li class="border-b border-borderWarm/60 last:border-0 pb-1.5 last:pb-0">
+          <div class="font-medium text-ink">${pair.lv}</div>
+          <div class="text-muted text-xs mt-0.5">${pair.tr}</div>
+        </li>
+      `).join('');
+
+      // Update thumbnails active state
+      document.querySelectorAll('.ppt-thumb').forEach((btn, idx) => {
+        if (idx === currentSlideIndex) {
+          btn.classList.add('border-burgundy', 'ring-1', 'ring-burgundy', 'bg-white');
+          btn.classList.remove('border-borderWarm', 'bg-cream');
+        } else {
+          btn.classList.remove('border-burgundy', 'ring-1', 'ring-burgundy', 'bg-white');
+          btn.classList.add('border-borderWarm', 'bg-cream');
+        }
+      });
+    }
+
+    // Build thumbnails
+    thumbStrip.innerHTML = SLIDES.map((s, idx) => `
+      <button type="button" data-idx="${idx}" class="ppt-thumb shrink-0 w-24 sm:w-28 rounded border border-borderWarm bg-cream hover:bg-white p-1.5 text-left transition-colors">
+        <div class="aspect-video w-full rounded-sm bg-white border border-borderWarm/70 flex items-center justify-center text-[10px] font-serif font-bold text-forest px-1 text-center">
+          ${s.thumbTitle}
+        </div>
+        <div class="mt-1 text-[10px] text-center font-medium text-muted truncate">${s.thumbTitle}</div>
+      </button>
+    `).join('');
+
+    thumbStrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ppt-thumb');
+      if (btn) renderSlide(Number(btn.dataset.idx));
+    });
+
+    prevSlideBtn.addEventListener('click', () => renderSlide(currentSlideIndex - 1));
+    nextSlideBtn.addEventListener('click', () => renderSlide(currentSlideIndex + 1));
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement.tagName;
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+      if (e.key === 'ArrowRight') renderSlide(currentSlideIndex + 1);
+      if (e.key === 'ArrowLeft') renderSlide(currentSlideIndex - 1);
+      if (e.key === 'Escape') closeModalFullscreen();
+    });
+
+    // Touch swipe on PowerPoint stage
+    let touchStartX = 0;
+    pptStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    pptStage.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) renderSlide(currentSlideIndex + 1);
+        else renderSlide(currentSlideIndex - 1);
+      }
+    }, { passive: true });
+
+    // Fullscreen (Native API + Modal Fallback)
+    const pptContainer = document.getElementById('pptContainer');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const pptModalHeader = document.getElementById('pptModalHeader');
+    const pptModalClose = document.getElementById('pptModalClose');
+
+    function openModalFullscreen() {
+      pptContainer.classList.add('ppt-modal-open');
+      pptModalHeader.classList.remove('hidden');
+      pptModalHeader.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModalFullscreen() {
+      pptContainer.classList.remove('ppt-modal-open');
+      pptModalHeader.classList.add('hidden');
+      pptModalHeader.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    fullscreenBtn.addEventListener('click', async () => {
+      if (pptContainer.classList.contains('ppt-modal-open')) {
+        closeModalFullscreen();
+        return;
+      }
+      if (document.fullscreenElement) {
+        await document.exitFullscreen().catch(() => {});
+        return;
+      }
+      try {
+        if (pptContainer.requestFullscreen) {
+          await pptContainer.requestFullscreen();
+        } else {
+          openModalFullscreen();
+        }
+      } catch (err) {
+        openModalFullscreen();
+      }
+    });
+    pptModalClose.addEventListener('click', closeModalFullscreen);
+
+    // Initial slide render
+    renderSlide(0);
+
+    /* ============================================================
+       4. INTERACTIVE ESSAY BUILDER ("Eseja — Es")
+    ============================================================ */
+    const OPTIONAL_SENTENCES = [
+      { id: 'opt1', checked: true, dynamic: 'age', lv: 'Man ir deviņpadsmit gadi.', tr: 'On dokuz yaşındayım.' },
+      { id: 'opt2', checked: true, dynamic: 'gender', lv: 'Es esmu students.', tr: 'Ben öğrenciyim. (kadınlar için: Es esmu studente.)' },
+      { id: 'opt3', checked: true, dynamic: 'city', lv: 'Es esmu no Ankaras.', tr: 'Ankaralıyım / Ankara’danım.' },
+      { id: 'opt4', checked: true, lv: 'Es tagad dzīvoju Latvijā.', tr: 'Şimdi Letonya’da yaşıyorum.' },
+      { id: 'opt5', checked: true, lv: 'Es dzīvoju Rīgā.', tr: 'Riga’da yaşıyorum.' },
+      { id: 'opt6', checked: true, lv: 'Es dzīvoju kopmītnē.', tr: 'Yurtta yaşıyorum.' },
+      { id: 'opt7', checked: true, lv: 'Es runāju turciski.', tr: 'Türkçe konuşuyorum.' },
+      { id: 'opt8', checked: true, lv: 'Es runāju angliski.', tr: 'İngilizce konuşuyorum.' },
+      { id: 'opt9', checked: true, lv: 'Es mācos latviešu valodu.', tr: 'Letonca öğreniyorum.' },
+      { id: 'opt10', checked: true, lv: 'Man patīk mūzika.', tr: 'Müziği seviyorum.' }
+    ];
+
+    const optionalSentencesList = document.getElementById('optionalSentencesList');
+    const essayPreviewText = document.getElementById('essayPreviewText');
+    const essayTurkishBox = document.getElementById('essayTurkishBox');
+    const essayTurkishText = document.getElementById('essayTurkishText');
+    const sentenceCounterBadge = document.getElementById('sentenceCounterBadge');
+    const toggleEssayTrBtn = document.getElementById('toggleEssayTrBtn');
+    const copyEssayBtn = document.getElementById('copyEssayBtn');
+    const resetEssayBtn = document.getElementById('resetEssayBtn');
+
+    const inpName = document.getElementById('inpName');
+    const inpCountry = document.getElementById('inpCountry');
+    const inpMajor = document.getElementById('inpMajor');
+    const inpAddress = document.getElementById('inpAddress');
+    const inpPhone = document.getElementById('inpPhone');
+    const inpAge = document.getElementById('inpAge');
+    const inpGender = document.getElementById('inpGender');
+    const inpCity = document.getElementById('inpCity');
+    const inpCustom = document.getElementById('inpCustom');
+
+    // Render 10 optional checkboxes
+    optionalSentencesList.innerHTML = OPTIONAL_SENTENCES.map((item, idx) => `
+      <label class="flex items-start gap-3 px-4 py-2.5 hover:bg-cream/60 cursor-pointer">
+        <input type="checkbox" data-opt-idx="${idx}" ${item.checked ? 'checked' : ''} class="opt-checkbox mt-1 h-4 w-4 accent-forest rounded border-borderWarm" />
+        <div class="flex-1">
+          <span class="font-medium text-ink">${idx + 1}. ${item.lv}</span>
+          <span class="block text-xs text-muted">${item.tr}</span>
+        </div>
+      </label>
+    `).join('');
+
+    function updateEssayPreview() {
+      const name = inpName.value.trim() || '...';
+      const country = inpCountry.value.trim() || '...';
+      const major = inpMajor.value.trim() || '...';
+      const address = inpAddress.value.trim() || '...';
+      const phone = inpPhone.value.trim() || '...';
+      const age = inpAge.value.trim() || 'deviņpadsmit';
+      const gender = inpGender.value;
+      const city = inpCity.value.trim() || 'Ankaras';
+
+      const lvSentences = [
+        `Mani sauc ${name}.`,
+        `Es esmu no ${country}.`,
+        `Es studēju ${major}.`,
+        `Mana adrese ir ${address}.`,
+        `Mans telefona numurs ir ${phone}.`
+      ];
+
+      const trSentences = [
+        `Benim adım ${name}.`,
+        `Ben ${country}’danım.`,
+        `Ben ${major} okuyorum.`,
+        `Benim adresim ${address}.`,
+        `Benim telefon numaram ${phone}.`
+      ];
+
+      document.querySelectorAll('.opt-checkbox').forEach((cb) => {
+        if (!cb.checked) return;
+        const item = OPTIONAL_SENTENCES[Number(cb.dataset.optIdx)];
+        if (item.dynamic === 'age') {
+          lvSentences.push(`Man ir ${age} gadi.`);
+          trSentences.push(`${age} yaşındayım.`);
+        } else if (item.dynamic === 'gender') {
+          lvSentences.push(`Es esmu ${gender}.`);
+          trSentences.push(`Ben öğrenciyim.`);
+        } else if (item.dynamic === 'city') {
+          lvSentences.push(`Es esmu no ${city}.`);
+          trSentences.push(`${city}’danım.`);
+        } else {
+          lvSentences.push(item.lv);
+          trSentences.push(item.tr);
+        }
+      });
+
+      const customLines = inpCustom.value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+      customLines.forEach(line => {
+        lvSentences.push(line.endsWith('.') || line.endsWith('!') || line.endsWith('?') ? line : `${line}.`);
+        trSentences.push('(Kendi eklediğiniz cümle)');
+      });
+
+      essayPreviewText.textContent = lvSentences.join(' ');
+      essayTurkishText.textContent = trSentences.join(' ');
+
+      const total = lvSentences.length;
+      if (total >= 15) {
+        sentenceCounterBadge.textContent = `${total} / 15 cümle — Asgari hedef tamamlandı`;
+        sentenceCounterBadge.className = 'text-xs font-semibold px-3 py-1.5 rounded bg-[#EAF2EE] text-forest border border-[#C6DDD1]';
+      } else {
+        sentenceCounterBadge.textContent = `${total} / 15 cümle — En az ${15 - total} cümle daha ekleyin`;
+        sentenceCounterBadge.className = 'text-xs font-semibold px-3 py-1.5 rounded bg-burgundySoft text-burgundy border border-[#E0C4C8]';
+      }
+    }
+
+    [inpName, inpCountry, inpMajor, inpAddress, inpPhone, inpAge, inpGender, inpCity, inpCustom].forEach(el => {
+      el.addEventListener('input', updateEssayPreview);
+    });
+    optionalSentencesList.addEventListener('change', updateEssayPreview);
+
+    toggleEssayTrBtn.addEventListener('click', () => {
+      const isHidden = essayTurkishBox.classList.toggle('hidden');
+      toggleEssayTrBtn.textContent = isHidden ? 'Türkçe Çevirisini Göster' : 'Türkçe Çevirisini Gizle';
+    });
+
+    copyEssayBtn.addEventListener('click', () => {
+      const textToCopy = `Es\n\n${essayPreviewText.textContent}`;
+      const ta = document.createElement('textarea');
+      ta.value = textToCopy;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        copyEssayBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(() => { copyEssayBtn.textContent = 'Metni Kopyala'; }, 1800);
+      } catch (err) {
+        copyEssayBtn.textContent = 'Kopyalanamadı';
+        setTimeout(() => { copyEssayBtn.textContent = 'Metni Kopyala'; }, 1800);
+      }
+      document.body.removeChild(ta);
+    });
+
+    resetEssayBtn.addEventListener('click', () => {
+      inpName.value = 'Ahmet';
+      inpCountry.value = 'Turcijas';
+      inpMajor.value = 'datorzinātnes';
+      inpAddress.value = 'Ķīpsalas iela 6, Rīga';
+      inpPhone.value = '+371 20000000';
+      inpAge.value = 'deviņpadsmit';
+      inpGender.value = 'students';
+      inpCity.value = 'Ankaras';
+      inpCustom.value = '';
+      document.querySelectorAll('.opt-checkbox').forEach(cb => { cb.checked = true; });
+      updateEssayPreview();
+    });
+
+    updateEssayPreview();
+
+    /* ============================================================
+       5. FUNCTIONAL CHECKLIST & PROGRESS BAR
+    ============================================================ */
+    const CHECKLIST_GROUPS = [
+      {
+        title: '1. Ders ve Ödevler',
+        items: [
+          'Ders katılım durumumu kontrol ettim.',
+          'Eksik ev ödevlerimi tamamladım ve teslim ettim.'
+        ]
+      },
+      {
+        title: '2. 7 Ocak — Mana valsts Sunumu',
+        items: [
+          'Türkiye haritası ve bayrak slaytlarını hazırladım.',
+          'Başkent, mevsimler, gezilecek yerler ve bayramlar slaytlarını tamamladım.',
+          'Slaytlardaki yazıları kısa tuttum ve telaffuz provası yaptım.',
+          'Dosyayı USB ve buluta yedekledim.'
+        ]
+      },
+      {
+        title: '3. 14 Ocak — Eseja “Es”',
+        items: [
+          '5 zorunlu kalıbı eksiksiz yazdım.',
+          'Metni en az 15 cümleye tamamladım.',
+          'Yazım ve Letonca özel harfleri (ā, ē, ī, ū, č, š, ž) kontrol ettim.',
+          'Yüksek sesle akıcı okuma provası yaptım.'
+        ]
+      }
+    ];
+
+    const checklistContainer = document.getElementById('checklistContainer');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const resetChecklistBtn = document.getElementById('resetChecklistBtn');
+
+    function renderChecklist() {
+      let itemCounter = 0;
+      checklistContainer.innerHTML = CHECKLIST_GROUPS.map(group => `
+        <div class="bg-white border border-borderWarm rounded-lg overflow-hidden shadow-sm flex flex-col">
+          <div class="bg-cream border-b border-borderWarm px-4 py-3 font-serif font-bold text-sm text-forest">
+            ${group.title}
+          </div>
+          <div class="p-4 space-y-3 flex-1">
+            ${group.items.map(text => {
+              const id = `chk_${itemCounter++}`;
+              return `
+                <label for="${id}" class="flex items-start gap-2.5 cursor-pointer text-sm text-ink group">
+                  <input id="${id}" type="checkbox" class="checklist-item mt-0.5 h-4 w-4 accent-forest rounded border-borderWarm shrink-0" />
+                  <span class="checklist-label leading-snug transition-colors">${text}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const items = document.querySelectorAll('.checklist-item');
+      let completed = 0;
+      items.forEach(cb => {
+        const label = cb.nextElementSibling;
+        if (cb.checked) {
+          completed++;
+          label.classList.add('line-through', 'text-muted');
+        } else {
+          label.classList.remove('line-through', 'text-muted');
+        }
+      });
+      const total = items.length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+      progressText.textContent = `${completed} / ${total} tamamlandı (%${pct})`;
+    }
+
+    checklistContainer.addEventListener('change', (e) => {
+      if (e.target.classList.contains('checklist-item')) updateProgress();
+    });
+
+    resetChecklistBtn.addEventListener('click', () => {
+      document.querySelectorAll('.checklist-item').forEach(cb => { cb.checked = false; });
+      updateProgress();
+    });
+
+    renderChecklist();
+  </script>
+</body>
+</html>
