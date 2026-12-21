@@ -1,0 +1,20 @@
+{
+  "profile": {
+    "name": "Dashboard",
+    "bio": "Projelerim, faydalı araçlar ve sık kullandığım bağlantılar tek bir panelde.",
+    "status": "Aktif",
+    "avatar": ""
+  },
+  "cards": [
+    {
+      "id": "c2",
+      "title": "Örnek Proje",
+      "url": "https://example.com",
+      "description": "Sağ alttaki kilit ikonundan giriş yaparak bu kartı düzenleyebilir veya silebilirsin.",
+      "category": "Projeler",
+      "icon": "🚀",
+      "color": "emerald",
+      "wide": false
+    }
+  ]
+}
