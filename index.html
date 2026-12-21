@@ -321,4 +321,1086 @@
       padding: 22px;
       display: flex;
       flex-direction: column;
-      gap
+      gap: 14px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+    .card-icon img {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .card-arrow {
+      color: var(--text-muted);
+      font-size: 16px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .card:hover .card-arrow {
+      transform: translate(3px, -3px);
+      color: var(--text);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-cat {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 500;
+      color: #d4d4d8;
+    }
+
+    .card-host {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 170px;
+      opacity: 0.75;
+    }
+
+    /* Card Admin Overlay Controls */
+    .card-admin-tools {
+      display: none;
+      position: relative;
+      z-index: 3;
+      padding: 8px 12px;
+      background: rgba(9, 9, 11, 0.75);
+      border-top: 1px solid var(--border);
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    body.is-admin .card-admin-tools { display: flex; }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .mini-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .mini-btn.del:hover { background: rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.5); }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Floating Admin Trigger */
+    .lock-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(24, 24, 27, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .lock-fab:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      transform: scale(1.06);
+    }
+    body.is-admin .lock-fab { display: none; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #121215;
+      border: 1px solid var(--border-hover);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .modal-header h2 { font-size: 18px; font-weight: 600; }
+    .close-x {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .close-x:hover { color: var(--text); }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .field input[type="text"],
+    .field input[type="password"],
+    .field input[type="url"],
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin: 12px 0;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.selected { border-color: #fff; transform: scale(1.12); }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 16px 0;
+      position: relative;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 36%;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181b;
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { border-color: rgba(16, 185, 129, 0.5); }
+    .toast.error { border-color: rgba(239, 68, 68, 0.5); }
+
+    @media (max-width: 600px) {
+      .container { padding: 28px 16px 90px; }
+      .profile-info h1 { font-size: 22px; }
+      .search-wrap { max-width: 100%; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Admin Bar -->
+    <div id="adminBar" class="admin-bar">
+      <div id="adminBadge" class="admin-badge">
+        <span class="dot"></span>
+        <span id="adminModeText">Yönetici Modu</span>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-primary" id="btnAddCard">+ Yeni Kart</button>
+        <button class="btn" id="btnEditProfile">Profil</button>
+        <button class="btn btn-success" id="btnPublish">
+          <span class="dirty-dot"></span>
+          <span id="publishText">GitHub'a Yayınla</span>
+        </button>
+        <button class="btn btn-danger" id="btnLogout">Çıkış</button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="profile">
+        <div class="avatar" id="profileAvatar">D</div>
+        <div class="profile-info">
+          <h1>
+            <span id="profileName">Kişisel Panelim</span>
+            <span class="status-pill" id="profileStatus">Çevrimiçi</span>
+          </h1>
+          <p id="profileBio">Projelerim, sık kullandığım bağlantılar ve araçlarım tek bir yerde.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="controls">
+      <div class="categories" id="categoryList"></div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Kartlarda ara..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <main class="grid" id="cardGrid"></main>
+  </div>
+
+  <!-- Admin Lock Button -->
+  <button class="lock-fab" id="btnOpenLogin" title="Yönetici Girişi">🔒</button>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Yönetici Girişi</h2>
+        <button class="close-x" data-close="loginModal">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="ghOwner">GitHub Kullanıcı Adı</label>
+            <input type="text" id="ghOwner" placeholder="kullaniciadi" required />
+          </div>
+          <div class="field">
+            <label for="ghRepo">Repo Adı</label>
+            <input type="text" id="ghRepo" placeholder="kullaniciadi.github.io" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ghBranch">Branch</label>
+          <input type="text" id="ghBranch" value="main" required />
+        </div>
+        <div class="field">
+          <label for="ghToken">GitHub Personal Access Token (Şifre)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_..." required />
+          <p class="hint">Sadece bu repo için <b>Contents: Read and write</b> iznine sahip Fine-Grained Token girin. Token sunucuya gitmez, sadece tarayıcınızdan GitHub API'ye istek atar.</p>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="rememberAuth" checked />
+          Bu tarayıcıda oturumu hatırla
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">GitHub ile Giriş Yap</button>
+      </form>
+
+      <div class="divider">veya</div>
+      <button type="button" class="btn" style="width:100%;" id="btnDemoMode">Yerel Test Modunda Aç (Şifresiz Önizleme)</button>
+      <p class="hint" style="text-align:center; margin-top:8px;">Test modunda değişiklikler yalnızca kendi tarayıcınızda saklanır.</p>
+    </div>
+  </div>
+
+  <!-- Card Add/Edit Modal -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="cardModalTitle">Yeni Kart Ekle</h2>
+        <button class="close-x" data-close="cardModal">&times;</button>
+      </div>
+      <form id="cardForm">
+        <input type="hidden" id="cardId" />
+        <div class="field">
+          <label for="cardTitle">Başlık *</label>
+          <input type="text" id="cardTitle" placeholder="Örn: GitHub Profilim" required />
+        </div>
+        <div class="field">
+          <label for="cardUrl">Bağlantı (URL) *</label>
+          <input type="text" id="cardUrl" placeholder="https://github.com/..." required />
+        </div>
+        <div class="field">
+          <label for="cardDesc">Açıklama</label>
+          <textarea id="cardDesc" placeholder="Bu bağlantı hakkında kısa bir açıklama..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cardCat">Kategori</label>
+            <input type="text" id="cardCat" list="catSuggestions" placeholder="Projeler" />
+            <datalist id="catSuggestions"></datalist>
+          </div>
+          <div class="field">
+            <label for="cardIcon">İkon (Emoji veya boş)</label>
+            <input type="text" id="cardIcon" placeholder="🚀 (boşsa site ikonu)" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Vurgu Rengi</label>
+          <div class="color-swatches" id="colorSwatches"></div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="cardWide" />
+          Geniş kart olarak göster (masaüstünde 2 sütun kaplar)
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close="cardModal">İptal</button>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Profil Bilgilerini Düzenle</h2>
+        <button class="close-x" data-close="profileModal">&times;</button>
+      </div>
+      <form id="profileForm">
+        <div class="field">
+          <label for="editName">Başlık / İsim</label>
+          <input type="text" id="editName" required />
+        </div>
+        <div class="field">
+          <label for="editBio">Açıklama / Bio</label>
+          <textarea id="editBio"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="editStatus">Durum Rozeti (boşsa gizlenir)</label>
+            <input type="text" id="editStatus" placeholder="Örn: Aktif / Geliştiriyor" />
+          </div>
+          <div class="field">
+            <label for="editAvatar">Avatar Görsel URL (opsiyonel)</label>
+            <input type="text" id="editAvatar" placeholder="https://github.com/user.png" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close="profileModal">İptal</button>
+          <button type="submit" class="btn btn-primary">Uygula</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // İstersen özel domain kullanıyorsan burayı manuel doldurabilirsin; github.io'da otomatik algılanır.
+    const CONFIG = {
+      defaultOwner: '',
+      defaultRepo: '',
+      defaultBranch: 'main',
+      dataFile: 'data.json'
+    };
+
+    const COLORS = {
+      indigo:  { hex: '#6366f1', glow: 'rgba(99, 102, 241, 0.18)',  border: 'rgba(99, 102, 241, 0.45)' },
+      emerald: { hex: '#10b981', glow: 'rgba(16, 185, 129, 0.16)',  border: 'rgba(16, 185, 129, 0.45)' },
+      cyan:    { hex: '#06b6d4', glow: 'rgba(6, 182, 212, 0.16)',   border: 'rgba(6, 182, 212, 0.45)' },
+      purple:  { hex: '#a855f7', glow: 'rgba(168, 85, 247, 0.18)',  border: 'rgba(168, 85, 247, 0.45)' },
+      amber:   { hex: '#f59e0b', glow: 'rgba(245, 158, 11, 0.16)',  border: 'rgba(245, 158, 11, 0.45)' },
+      rose:    { hex: '#f43f5e', glow: 'rgba(244, 63, 94, 0.16)',   border: 'rgba(244, 63, 94, 0.45)' }
+    };
+
+    const DEFAULT_DATA = {
+      profile: {
+        name: 'Dashboard',
+        bio: 'Projelerim, faydalı araçlar ve sık kullandığım bağlantılar tek bir panelde.',
+        status: 'Aktif',
+        avatar: ''
+      },
+      cards: [
+        {
+          id: 'c1',
+          title: 'GitHub',
+          url: 'https://github.com',
+          description: 'Açık kaynak projelerim, depolarım ve katkılarım.',
+          category: 'Projeler',
+          icon: '💻',
+          color: 'indigo',
+          wide: true
+        },
+        {
+          id: 'c2',
+          title: 'Örnek Proje',
+          url: 'https://example.com',
+          description: 'Sağ alttaki kilit ikonundan giriş yaparak bu kartı düzenleyebilir veya silebilirsin.',
+          category: 'Projeler',
+          icon: '🚀',
+          color: 'emerald',
+          wide: false
+        },
+        {
+          id: 'c3',
+          title: 'İletişim & Sosyal',
+          url: 'https://linkedin.com',
+          description: 'Profesyonel bağlantılar ve iletişim kanalları.',
+          category: 'Sosyal',
+          icon: '🔗',
+          color: 'cyan',
+          wide: false
+        }
+      ]
+    };
+
+    const state = {
+      data: structuredClone(DEFAULT_DATA),
+      selectedCategory: 'Tümü',
+      searchQuery: '',
+      mode: null, // 'github' | 'demo' | null
+      auth: null, // { owner, repo, branch, token }
+      fileSha: null,
+      dirty: false,
+      selectedColor: 'indigo'
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // UTF-8 güvenli Base64 (Türkçe karakterler ve emojiler için)
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach((b) => (binary += String.fromCharCode(b)));
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(base64) {
+      const binary = atob(base64.replace(/\s/g, ''));
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed || /^javascript:/i.test(trimmed)) return '#';
+      if (/^(https?:\/\/|mailto:)/i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function getHostname(url) {
+      try {
+        return new URL(safeUrl(url)).hostname.replace(/^www\./, '');
+      } catch {
+        return url;
+      }
+    }
+
+    function getFaviconUrl(url) {
+      try {
+        const host = new URL(safeUrl(url)).hostname;
+        return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+      } catch {
+        return '';
+      }
+    }
+
+    function detectGitHubRepo() {
+      const host = window.location.hostname;
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const repo = parts.length > 0 && !parts[0].includes('.') ? parts[0] : host;
+        return { owner, repo };
+      }
+      return { owner: CONFIG.defaultOwner, repo: CONFIG.defaultRepo };
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'info') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = `toast show ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+    }
+
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+
+    function setDirty(flag) {
+      state.dirty = flag;
+      $('btnPublish').classList.toggle('has-changes', flag);
+    }
+
+    function render() {
+      const { profile, cards } = state.data;
+
+      // Profile
+      document.title = profile.name || 'Dashboard';
+      $('profileName').textContent = profile.name || 'Dashboard';
+      $('profileBio').textContent = profile.bio || '';
+
+      const statusEl = $('profileStatus');
+      if (profile.status && profile.status.trim()) {
+        statusEl.textContent = profile.status;
+        statusEl.style.display = 'inline-flex';
+      } else {
+        statusEl.style.display = 'none';
+      }
+
+      const avatarEl = $('profileAvatar');
+      if (profile.avatar && profile.avatar.trim()) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(safeUrl(profile.avatar))}" alt="Avatar" onerror="this.remove();" />`;
+      } else {
+        avatarEl.textContent = (profile.name || 'D').trim().charAt(0).toUpperCase();
+      }
+
+      // Categories
+      const cats = ['Tümü', ...new Set(cards.map((c) => c.category || 'Genel'))];
+      if (!cats.includes(state.selectedCategory)) state.selectedCategory = 'Tümü';
+
+      $('categoryList').innerHTML = cats
+        .map(
+          (cat) =>
+            `<button class="cat-pill ${cat === state.selectedCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+        )
+        .join('');
+
+      $('catSuggestions').innerHTML = cats
+        .filter((c) => c !== 'Tümü')
+        .map((c) => `<option value="${escapeHtml(c)}"></option>`)
+        .join('');
+
+      // Filtered Cards
+      const q = state.searchQuery.toLowerCase().trim();
+      const filtered = cards.filter((c) => {
+        const matchCat = state.selectedCategory === 'Tümü' || (c.category || 'Genel') === state.selectedCategory;
+        const matchQ =
+          !q ||
+          (c.title || '').toLowerCase().includes(q) ||
+          (c.description || '').toLowerCase().includes(q) ||
+          (c.category || '').toLowerCase().includes(q) ||
+          (c.url || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = $('cardGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Gösterilecek kart bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((card) => {
+          const theme = COLORS[card.color] || COLORS.indigo;
+          const url = safeUrl(card.url);
+          const iconHtml =
+            card.icon && card.icon.trim()
+              ? escapeHtml(card.icon.trim())
+              : `<img src="${escapeHtml(getFaviconUrl(url))}" alt="" onerror="this.outerHTML='🔗'" />`;
+
+          return `
+            <article class="card ${card.wide ? 'wide' : ''}" style="--card-glow:${theme.glow}; --card-border:${theme.border};">
+              <a class="card-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+                <div class="card-top">
+                  <div class="card-icon">${iconHtml}</div>
+                  <span class="card-arrow">↗</span>
+                </div>
+                <div>
+                  <h3 class="card-title">${escapeHtml(card.title)}</h3>
+                  ${card.description ? `<p class="card-desc">${escapeHtml(card.description)}</p>` : ''}
+                </div>
+                <div class="card-footer">
+                  <span class="card-cat">${escapeHtml(card.category || 'Genel')}</span>
+                  <span class="card-host">${escapeHtml(getHostname(url))}</span>
+                </div>
+              </a>
+              <div class="card-admin-tools">
+                <div style="display:flex; gap:4px;">
+                  <button class="mini-btn" data-action="move-left" data-id="${escapeHtml(card.id)}" title="Sola taşı">←</button>
+                  <button class="mini-btn" data-action="move-right" data-id="${escapeHtml(card.id)}" title="Sağa taşı">→</button>
+                </div>
+                <div style="display:flex; gap:4px;">
+                  <button class="mini-btn" data-action="edit" data-id="${escapeHtml(card.id)}">Düzenle</button>
+                  <button class="mini-btn del" data-action="delete" data-id="${escapeHtml(card.id)}">Sil</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function enterAdminMode(mode, auth = null) {
+      state.mode = mode;
+      state.auth = auth;
+      document.body.classList.add('is-admin');
+      $('adminBar').classList.add('active');
+      $('adminBadge').classList.toggle('demo', mode === 'demo');
+      $('adminModeText').textContent =
+        mode === 'demo' ? 'Yerel Test Modu' : `Yönetici: ${auth.owner}/${auth.repo}`;
+      $('publishText').textContent =
+        mode === 'demo' ? 'Tarayıcıya Kaydet' : "GitHub'a Yayınla";
+    }
+
+    function logoutAdmin() {
+      state.mode = null;
+      state.auth = null;
+      state.fileSha = null;
+      setDirty(false);
+      localStorage.removeItem('dash_gh_auth');
+      document.body.classList.remove('is-admin');
+      $('adminBar').classList.remove('active');
+      showToast('Yönetici oturumu kapatıldı.');
+    }
+
+    // GitHub API İşlemleri
+    async function ghFetch(url, token, options = {}) {
+      return fetch(url, {
+        ...options,
+        cache: 'no-store',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${token}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(options.headers || {})
+        }
+      });
+    }
+
+    async function loadFromGitHubAPI(auth) {
+      const { owner, repo, branch, token } = auth;
+      const contentUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${CONFIG.dataFile}?ref=${encodeURIComponent(branch)}`;
+      const res = await ghFetch(contentUrl, token);
+
+      if (res.ok) {
+        const json = await res.json();
+        state.fileSha = json.sha;
+        const parsed = JSON.parse(base64ToUtf8(json.content));
+        if (parsed && parsed.profile && Array.isArray(parsed.cards)) {
+          state.data = parsed;
+        }
+        return true;
+      }
+
+      if (res.status === 404) {
+        // data.json henüz yoksa repo erişimini doğrula
+        const repoRes = await ghFetch(`https://api.github.com/repos/${owner}/${repo}`, token);
+        if (!repoRes.ok) {
+          throw new Error('Repo bulunamadı veya token yetkisiz.');
+        }
+        state.fileSha = null;
+        return true;
+      }
+
+      if (res.status === 401 || res.status === 403) {
+        throw new Error('Token geçersiz veya repo yazma yetkisi yok.');
+      }
+      throw new Error(`GitHub API hatası (${res.status})`);
+    }
+
+    async function publishChanges() {
+      if (state.mode === 'demo') {
+        localStorage.setItem('dash_demo_data', JSON.stringify(state.data));
+        setDirty(false);
+        showToast('Yerel tarayıcıya kaydedildi (Demo Modu).', 'success');
+        return;
+      }
+
+      const btn = $('btnPublish');
+      const { owner, repo, branch, token } = state.auth;
+      const contentUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${CONFIG.dataFile}`;
+
+      btn.disabled = true;
+      $('publishText').textContent = 'Yayınlanıyor...';
+
+      try {
+        // Çakışma olmaması için en güncel SHA'yı çek
+        const checkRes = await ghFetch(`${contentUrl}?ref=${encodeURIComponent(branch)}`, token);
+        if (checkRes.ok) {
+          const checkJson = await checkRes.json();
+          state.fileSha = checkJson.sha;
+        } else if (checkRes.status === 404) {
+          state.fileSha = null;
+        }
+
+        const payload = {
+          message: `Update ${CONFIG.dataFile} via dashboard`,
+          content: utf8ToBase64(JSON.stringify(state.data, null, 2)),
+          branch,
+          ...(state.fileSha ? { sha: state.fileSha } : {})
+        };
+
+        const putRes = await ghFetch(contentUrl, token, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `Yayınlama başarısız (${putRes.status})`);
+        }
+
+        const result = await putRes.json();
+        state.fileSha = result.content.sha;
+        setDirty(false);
+        showToast("GitHub'a yayınlandı! 30-60 sn içinde herkese güncellenir.", 'success');
+      } catch (err) {
+        showToast('Hata: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        $('publishText').textContent = "GitHub'a Yayınla";
+      }
+    }
+
+    // Color Swatches
+    function renderSwatches() {
+      $('colorSwatches').innerHTML = Object.entries(COLORS)
+        .map(
+          ([key, val]) =>
+            `<button type="button" class="swatch ${state.selectedColor === key ? 'selected' : ''}" data-color="${key}" style="background:${val.hex};" title="${key}"></button>`
+        )
+        .join('');
+    }
+
+    function openCardModal(card = null) {
+      $('cardModalTitle').textContent = card ? 'Kartı Düzenle' : 'Yeni Kart Ekle';
+      $('cardId').value = card ? card.id : '';
+      $('cardTitle').value = card ? card.title : '';
+      $('cardUrl').value = card ? card.url : '';
+      $('cardDesc').value = card ? card.description || '' : '';
+      $('cardCat').value = card ? card.category || '' : '';
+      $('cardIcon').value = card ? card.icon || '' : '';
+      $('cardWide').checked = Boolean(card && card.wide);
+      state.selectedColor = (card && card.color) || 'indigo';
+      renderSwatches();
+      openModal('cardModal');
+      setTimeout(() => $('cardTitle').focus(), 50);
+    }
+
+    // Event Listeners
+    $('categoryList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill');
+      if (!btn) return;
+      state.selectedCategory = btn.dataset.cat;
+      render();
+    });
+
+    $('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      render();
+    });
+
+    $('cardGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const idx = state.data.cards.findIndex((c) => c.id === id);
+      if (idx === -1) return;
+
+      if (action === 'edit') {
+        openCardModal(state.data.cards[idx]);
+      } else if (action === 'delete') {
+        if (confirm(`"${state.data.cards[idx].title}" kartını silmek istediğine emin misin?`)) {
+          state.data.cards.splice(idx, 1);
+          setDirty(true);
+          render();
+        }
+      } else if (action === 'move-left' && idx > 0) {
+        [state.data.cards[idx - 1], state.data.cards[idx]] = [state.data.cards[idx], state.data.cards[idx - 1]];
+        setDirty(true);
+        render();
+      } else if (action === 'move-right' && idx < state.data.cards.length - 1) {
+        [state.data.cards[idx + 1], state.data.cards[idx]] = [state.data.cards[idx], state.data.cards[idx + 1]];
+        setDirty(true);
+        render();
+      }
+    });
+
+    $('btnOpenLogin').addEventListener('click', () => {
+      const detected = detectGitHubRepo();
+      if (!$('ghOwner').value) $('ghOwner').value = detected.owner;
+      if (!$('ghRepo').value) $('ghRepo').value = detected.repo;
+      openModal('loginModal');
+    });
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = $('btnLoginSubmit');
+      const auth = {
+        owner: $('ghOwner').value.trim(),
+        repo: $('ghRepo').value.trim(),
+        branch: $('ghBranch').value.trim() || 'main',
+        token: $('ghToken').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Doğrulanıyor...';
+
+      try {
+        await loadFromGitHubAPI(auth);
+        if ($('rememberAuth').checked) {
+          localStorage.setItem('dash_gh_auth', JSON.stringify(auth));
+        }
+        enterAdminMode('github', auth);
+        closeModal('loginModal');
+        $('ghToken').value = '';
+        render();
+        showToast('Yönetici girişi başarılı!', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'GitHub ile Giriş Yap';
+      }
+    });
+
+    $('btnDemoMode').addEventListener('click', () => {
+      const savedDemo = localStorage.getItem('dash_demo_data');
+      if (savedDemo) {
+        try { state.data = JSON.parse(savedDemo); } catch {}
+      }
+      enterAdminMode('demo');
+      closeModal('loginModal');
+      render();
+      showToast('Yerel test modu aktif. İstediğin gibi düzenleyebilirsin.');
+    });
+
+    $('btnAddCard').addEventListener('click', () => openCardModal(null));
+    $('btnPublish').addEventListener('click', publishChanges);
+    $('btnLogout').addEventListener('click', logoutAdmin);
+
+    $('btnEditProfile').addEventListener('click', () => {
+      $('editName').value = state.data.profile.name || '';
+      $('editBio').value = state.data.profile.bio || '';
+      $('editStatus').value = state.data.profile.status || '';
+      $('editAvatar').value = state.data.profile.avatar || '';
+      openModal('profileModal');
+    });
+
+    $('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.data.profile = {
+        name: $('editName').value.trim(),
+        bio: $('editBio').value.trim(),
+        status: $('editStatus').value.trim(),
+        avatar: $('editAvatar').value.trim()
+      };
+      setDirty(true);
+      closeModal('profileModal');
+      render();
+      showToast('Profil güncellendi. Yayınlamayı unutma.');
+    });
+
+    $('colorSwatches').addEventListener('click', (e) => {
+      const sw = e.target.closest('.swatch');
+      if (!sw) return;
+      state.selectedColor = sw.dataset.color;
+      renderSwatches();
+    });
+
+    $('cardForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = $('cardId').value;
+      const cardObj = {
+        id: id || 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        title: $('cardTitle').value.trim(),
+        url: $('cardUrl').value.trim(),
+        description: $('cardDesc').value.trim(),
+        category: $('cardCat').value.trim() || 'Genel',
+        icon: $('cardIcon').value.trim(),
+        color: state.selectedColor,
+        wide: $('cardWide').checked
+      };
+
+      if (id) {
+        const idx = state.data.cards.findIndex((c) => c.id === id);
+        if (idx !== -1) state.data.cards[idx] = cardObj;
+      } else {
+        state.data.cards.unshift(cardObj);
+      }
+
+      setDirty(true);
+      closeModal('cardModal');
+      render();
+      showToast(id ? 'Kart güncellendi.' : 'Yeni kart eklendi.');
+    });
+
+    // Modal kapatma & kısayollar
+    document.querySelectorAll('[data-close]').forEach((el) => {
+      el.addEventListener('click', () => closeModal(el.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) bg.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        $('searchInput').focus();
+      }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (state.dirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // İlk Yükleme
+    async function init() {
+      // 1. Herkes için statik data.json'ı çek
+      try {
+        const res = await fetch(`./${CONFIG.dataFile}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed && parsed.profile && Array.isArray(parsed.cards)) {
+            state.data = parsed;
+          }
+        }
+      } catch {
+        // Dosya yerel açıldıysa veya data.json henüz oluşturulmadıysa varsayılanla devam et
+      }
+
+      render();
+
+      // 2. Kayıtlı yönetici oturumu varsa otomatik aç ve en güncel veriyi API'den çek
+      const savedAuth = localStorage.getItem('dash_gh_auth');
+      if (savedAuth) {
+        try {
+          const auth = JSON.parse(savedAuth);
+          await loadFromGitHubAPI(auth);
+          enterAdminMode('github', auth);
+          render();
+        } catch {
+          localStorage.removeItem('dash_gh_auth');
+        }
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
