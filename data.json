@@ -8,11 +8,11 @@
   "cards": [
     {
       "id": "c2",
-      "title": "Örnek Proje",
-      "url": "https://example.com",
-      "description": "Sağ alttaki kilit ikonundan giriş yaparak bu kartı düzenleyebilir veya silebilirsin.",
-      "category": "Projeler",
-      "icon": "🚀",
+      "title": "Letonca Ödevi",
+      "url": "https://omer-memis.github.io/letoncaodev.html",
+      "description": "",
+      "category": "Üniversite",
+      "icon": "🇱🇻",
       "color": "emerald",
       "wide": false
     }
