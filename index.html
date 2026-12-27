@@ -4,89 +4,189 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4.5' fill='%23fff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4.5' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4.5' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='35' y='35' width='15' height='15' rx='4.5' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #09090b;
-      --surface: rgba(24, 24, 27, 0.72);
-      --surface-hover: rgba(39, 39, 42, 0.85);
+      --bg: #050507;
+      --bg-elevated: #0c0c10;
+      --surface: rgba(18, 18, 23, 0.72);
+      --surface-solid: #121217;
+      --surface-hover: rgba(26, 26, 34, 0.9);
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.18);
-      --text: #fafafa;
-      --text-muted: #a1a1aa;
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --specular: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
       --accent: #6366f1;
-      --danger: #ef4444;
+      --accent-soft: rgba(99, 102, 241, 0.16);
       --success: #10b981;
-      --radius: 18px;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --dot-color: rgba(255, 255, 255, 0.065);
+      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.58);
+      --shadow-modal: 0 32px 80px -12px rgba(0, 0, 0, 0.8);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-elevated: #ffffff;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-hover: rgba(255, 255, 255, 0.98);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --specular: rgba(255, 255, 255, 0.9);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --dot-color: rgba(15, 23, 42, 0.065);
+      --shadow-card: 0 14px 32px -12px rgba(15, 23, 42, 0.12);
+      --shadow-modal: 0 28px 70px -12px rgba(15, 23, 42, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.16), transparent),
-        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.06), transparent 40%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Ambient Background Layer */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      will-change: transform;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    [data-theme="light"] .aurora { opacity: 0.25; }
+
+    .aurora-1 {
+      width: 540px; height: 420px;
+      top: -180px; left: 50%;
+      transform: translateX(-65%);
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.42), transparent 70%);
+    }
+    .aurora-2 {
+      width: 440px; height: 440px;
+      top: 12%; right: -140px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+      animation-delay: -6s;
+    }
+    .aurora-3 {
+      width: 480px; height: 380px;
+      bottom: -140px; left: -120px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.24), transparent 70%);
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 18px) scale(1.06); }
+    }
+
+    /* Main Container */
     .container {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 48px 20px 100px;
+      padding: 26px 22px 110px;
     }
 
-    /* Admin Top Bar */
+    /* Admin Floating Dock */
     .admin-bar {
       position: sticky;
-      top: 16px;
-      z-index: 40;
+      top: 14px;
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      background: rgba(17, 17, 20, 0.88);
-      backdrop-filter: blur(16px);
+      background: rgba(14, 14, 19, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(99, 102, 241, 0.35);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 32px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      padding: 10px 14px;
+      margin-bottom: 22px;
+    }
+    [data-theme="light"] .admin-bar {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
     }
     .admin-bar.active { display: flex; }
 
     .admin-badge {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-size: 13px;
       font-weight: 600;
       color: #c7d2fe;
+      padding-left: 4px;
     }
+    [data-theme="light"] .admin-badge { color: #4338ca; }
     .admin-badge .dot {
-      width: 8px;
-      height: 8px;
+      width: 8px; height: 8px;
       border-radius: 50%;
       background: var(--success);
       box-shadow: 0 0 10px var(--success);
     }
     .admin-badge.demo .dot {
-      background: #f59e0b;
-      box-shadow: 0 0 10px #f59e0b;
+      background: var(--warning);
+      box-shadow: 0 0 10px var(--warning);
     }
+    .admin-hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      display: none;
+    }
+    @media (min-width: 900px) { .admin-hint { display: inline; } }
 
     .admin-actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     /* Buttons */
@@ -95,223 +195,523 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       font-size: 13px;
       font-weight: 500;
       font-family: inherit;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(128, 128, 148, 0.08);
       color: var(--text);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
+      white-space: nowrap;
     }
-    .btn:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--border-hover); }
+    .btn:hover { background: rgba(128, 128, 148, 0.16); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
     .btn-primary {
-      background: var(--accent);
-      border-color: transparent;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: rgba(255, 255, 255, 0.15);
       color: #fff;
+      box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.55);
     }
-    .btn-primary:hover { background: #4f46e5; }
+    .btn-primary:hover { filter: brightness(1.08); border-color: rgba(255, 255, 255, 0.25); }
+
     .btn-success {
-      background: #059669;
-      border-color: transparent;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(255, 255, 255, 0.15);
       color: #fff;
+      box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.45);
     }
-    .btn-success:hover { background: #047857; }
+    .btn-success:hover { filter: brightness(1.08); }
+
     .btn-danger {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.3);
-      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.11);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #f87171;
     }
-    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.22); }
 
-    .dirty-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fbbf24;
+    .dirty-pill {
       display: none;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #fde047;
+      box-shadow: 0 0 8px #fde047;
     }
-    .has-changes .dirty-dot { display: inline-block; }
+    .has-changes .dirty-pill { display: inline-block; }
 
-    /* Hero / Header */
+    /* Top Utility Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .greeting-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .greeting-chip strong { color: var(--text); font-weight: 600; }
+
+    .clock-inline {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .clock-inline .time { color: var(--text); font-weight: 500; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
+    .icon-btn.active { color: var(--accent); border-color: rgba(99, 102, 241, 0.45); background: var(--accent-soft); }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cmd-trigger:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(128, 128, 148, 0.08);
+      color: var(--text-muted);
+    }
+
+    /* Hero Section */
     .hero {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 24px;
-      margin-bottom: 36px;
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      border-radius: 26px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px circle at 10% 0%, rgba(99, 102, 241, 0.12), transparent 65%);
+      pointer-events: none;
     }
 
     .profile {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
+    }
+
+    .avatar-ring {
+      padding: 3px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.65), rgba(168, 85, 247, 0.4), rgba(16, 185, 129, 0.45));
+      flex-shrink: 0;
+      box-shadow: 0 12px 32px -6px rgba(99, 102, 241, 0.35);
     }
 
     .avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      width: 68px; height: 68px;
+      border-radius: 21px;
+      background: linear-gradient(145deg, #1e1b4b, #312e81);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: var(--font-display);
       font-size: 26px;
       font-weight: 700;
       color: #fff;
       overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.22);
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .profile-info h1 {
-      font-size: 28px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 30px);
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      line-height: 1.2;
+    }
+
+    .status-pill {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0;
+    }
+    [data-theme="light"] .status-pill { color: #059669; }
+    .status-pill::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    .profile-info p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-top: 6px;
+      max-width: 540px;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-box {
+      padding: 11px 16px;
+      border-radius: 15px;
+      background: rgba(128, 128, 148, 0.06);
+      border: 1px solid var(--border);
+      min-width: 86px;
+      text-align: center;
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Pinned Quick Dock */
+    .pinned-section {
+      display: none;
+      margin-bottom: 26px;
+    }
+    .pinned-section.visible { display: block; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 11px;
+      padding-left: 2px;
+    }
+    .section-label svg { width: 13px; height: 13px; color: var(--warning); }
+
+    .pinned-row {
+      display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .status-pill {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.25);
+    .pin-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      padding: 9px 14px 9px 10px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 1px 0 var(--specular);
     }
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #10b981;
+    .pin-chip:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--card-border, var(--border-strong));
+      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.35);
     }
+    .pin-icon {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      background: rgba(128, 128, 148, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .pin-icon img { width: 17px; height: 17px; object-fit: contain; border-radius: 3px; }
+    .pin-icon svg { width: 15px; height: 15px; color: var(--card-hex, var(--accent)); }
+    .pin-icon .card-monogram { font-size: 12px; }
 
-    .profile-info p {
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-top: 4px;
-      max-width: 540px;
-    }
-
-    /* Controls: Search & Categories */
+    /* Controls Bar */
     .controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
 
     .categories {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .cat-pill {
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
+      font-family: inherit;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--text-secondary);
       cursor: pointer;
+      backdrop-filter: blur(10px);
       transition: all 0.18s ease;
     }
-    .cat-pill:hover { color: var(--text); border-color: var(--border-hover); }
+    .cat-pill:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
+    .cat-pill .cat-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 148, 0.12);
+      color: var(--text-muted);
+    }
     .cat-pill.active {
       background: var(--text);
       color: var(--bg);
       border-color: var(--text);
+      box-shadow: 0 6px 20px -6px rgba(128, 128, 148, 0.4);
+    }
+    .cat-pill.active .cat-count {
+      background: rgba(128, 128, 148, 0.22);
+      color: var(--bg);
     }
 
     .search-wrap {
       position: relative;
       width: 100%;
-      max-width: 260px;
+      max-width: 270px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      width: 15px; height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
     }
     .search-wrap input {
       width: 100%;
-      padding: 9px 34px 9px 14px;
+      padding: 9px 36px 9px 36px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
+      backdrop-filter: blur(12px);
       color: var(--text);
-      font-size: 13px;
+      font-size: 13.5px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.18s ease;
+      transition: all 0.18s ease;
     }
-    .search-wrap input:focus { border-color: var(--accent); }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface-hover);
+    }
     .search-kbd {
       position: absolute;
-      right: 10px;
-      top: 50%;
+      right: 10px; top: 50%;
       transform: translateY(-50%);
-      font-size: 11px;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 1px 6px;
-      border-radius: 5px;
       pointer-events: none;
     }
 
     /* Bento Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 16px;
     }
 
+    /* Compact List Mode */
+    .grid.list-view {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .grid.list-view .card.wide { grid-column: span 1; }
+    .grid.list-view .card-link {
+      flex-direction: row;
+      align-items: center;
+      padding: 14px 18px;
+      gap: 16px;
+    }
+    .grid.list-view .card-top { width: auto; }
+    .grid.list-view .card-arrow { display: none; }
+    .grid.list-view .card-icon { width: 42px; height: 42px; border-radius: 12px; }
+    .grid.list-view .card-body { flex: 1; min-width: 0; gap: 2px; }
+    .grid.list-view .card-desc { -webkit-line-clamp: 1; }
+    .grid.list-view .card-footer {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .grid.list-view .card-quick-actions { top: 50%; transform: translateY(-50%); right: 14px; }
+    @media (max-width: 640px) {
+      .grid.list-view .card-footer { display: none; }
+    }
+
+    /* Card Component */
     .card {
       position: relative;
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
       display: flex;
       flex-direction: column;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease, opacity 0.2s ease;
+      animation: cardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @media (min-width: 700px) {
       .card.wide { grid-column: span 2; }
     }
 
+    /* Dual-layer cursor spotlight */
     .card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(400px circle at top right, var(--card-glow, rgba(99, 102, 241, 0.14)), transparent 65%);
-      opacity: 0.65;
+      background: radial-gradient(420px circle at var(--mx, 85%) var(--my, 10%), var(--card-glow, rgba(99, 102, 241, 0.2)), transparent 65%);
+      opacity: 0.45;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.28s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       background: var(--surface-hover);
-      border-color: var(--card-border, rgba(255, 255, 255, 0.22));
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      border-color: var(--card-border, var(--border-strong));
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
     }
     .card:hover::before { opacity: 1; }
+
+    /* Drag states in Admin */
+    body.is-admin .card { cursor: grab; }
+    .card.dragging { opacity: 0.4; transform: scale(0.97); cursor: grabbing; }
+    .card.drag-over { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
     .card-link {
       position: relative;
@@ -321,7 +721,7 @@
       padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       flex: 1;
     }
 
@@ -333,45 +733,129 @@
     }
 
     .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: rgba(128, 128, 148, 0.08);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--specular);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 22px;
       flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover .card-icon {
+      transform: scale(1.06);
+      border-color: var(--card-border, var(--border-strong));
     }
     .card-icon img {
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
+      width: 28px; height: 28px;
+      border-radius: 6px;
       object-fit: contain;
     }
+    .card-icon svg {
+      width: 22px; height: 22px;
+      color: var(--card-hex, #818cf8);
+    }
+    .card-monogram {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--card-hex, #818cf8);
+      background: var(--card-glow, rgba(99, 102, 241, 0.16));
+    }
+
+    /* Quick copy & arrow controls in top right */
+    .card-quick-actions {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: all 0.18s ease;
+    }
+    .card:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; transform: translateY(0); }
+    .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .copy-btn.copied { color: var(--success); border-color: rgba(16, 185, 129, 0.45); opacity: 1; }
+    .copy-btn svg { width: 14px; height: 14px; }
 
     .card-arrow {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-muted);
-      font-size: 16px;
-      transition: transform 0.2s ease, color 0.2s ease;
+      background: rgba(128, 128, 148, 0.06);
+      border: 1px solid transparent;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      pointer-events: none;
     }
     .card:hover .card-arrow {
-      transform: translate(3px, -3px);
       color: var(--text);
+      background: rgba(128, 128, 148, 0.14);
+      border-color: var(--border);
+      transform: translate(2px, -2px);
     }
 
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-right: 48px;
+    }
     .card-title {
+      font-family: var(--font-display);
       font-size: 17px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .pin-star {
+      color: var(--warning);
+      font-size: 12px;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .card-desc {
       font-size: 13.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       line-height: 1.55;
-      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-footer {
@@ -379,100 +863,111 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 6px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-muted);
     }
 
     .card-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
+      border-radius: 7px;
+      background: rgba(128, 128, 148, 0.09);
       font-weight: 500;
-      color: #d4d4d8;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+    }
+    .card-cat-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--card-hex, #818cf8);
     }
 
     .card-host {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 170px;
-      opacity: 0.75;
+      max-width: 185px;
+      color: var(--text-muted);
     }
 
-    /* Card Admin Overlay Controls */
+    /* Card Admin Tools */
     .card-admin-tools {
       display: none;
       position: relative;
-      z-index: 3;
+      z-index: 5;
       padding: 8px 12px;
-      background: rgba(9, 9, 11, 0.75);
+      background: rgba(0, 0, 0, 0.28);
       border-top: 1px solid var(--border);
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
+    [data-theme="light"] .card-admin-tools { background: rgba(15, 23, 42, 0.04); }
     body.is-admin .card-admin-tools { display: flex; }
 
     .mini-btn {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(128, 128, 148, 0.1);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 7px;
+      border-radius: 8px;
       padding: 5px 9px;
       font-size: 12px;
+      font-family: inherit;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: all 0.15s ease;
     }
-    .mini-btn:hover { background: rgba(255, 255, 255, 0.15); }
-    .mini-btn.del:hover { background: rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.5); }
+    .mini-btn:hover { background: rgba(128, 128, 148, 0.22); border-color: var(--border-strong); }
+    .mini-btn.pinned { color: var(--warning); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+    .mini-btn.del:hover { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.5); color: #f87171; }
 
     /* Empty State */
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 64px 20px;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--text-muted);
+      padding: 72px 24px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 14px;
     }
 
-    /* Floating Admin Trigger */
+    /* Floating Admin Lock */
     .lock-fab {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 30;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(24, 24, 27, 0.85);
-      backdrop-filter: blur(12px);
+      right: 22px; bottom: 22px;
+      z-index: 40;
+      width: 46px; height: 46px;
+      border-radius: 15px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: var(--shadow-card);
       transition: all 0.2s ease;
     }
-    .lock-fab:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
-      transform: scale(1.06);
-    }
+    .lock-fab:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-2px) scale(1.04); }
     body.is-admin .lock-fab { display: none; }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -482,14 +977,19 @@
 
     .modal {
       width: 100%;
-      max-width: 460px;
-      background: #121215;
-      border: 1px solid var(--border-hover);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      max-width: 500px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-modal), inset 0 1px 0 var(--specular);
       max-height: 92vh;
       overflow-y: auto;
+      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-header {
@@ -498,23 +998,79 @@
       justify-content: space-between;
       margin-bottom: 18px;
     }
-    .modal-header h2 { font-size: 18px; font-weight: 600; }
-    .close-x {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 22px;
-      cursor: pointer;
-      line-height: 1;
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
-    .close-x:hover { color: var(--text); }
+    .close-x {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      background: rgba(128, 128, 148, 0.1);
+      border: none;
+      color: var(--text-secondary);
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-x:hover { color: var(--text); background: rgba(128, 128, 148, 0.2); }
+
+    /* Live Mini Card Preview in Modal */
+    .live-preview-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .live-preview-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at 15% 50%, var(--prev-glow, rgba(99, 102, 241, 0.18)), transparent 70%);
+      pointer-events: none;
+    }
+    .preview-meta { position: relative; z-index: 1; min-width: 0; flex: 1; }
+    .preview-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview-sub { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    /* Icon Preset Picker */
+    .preset-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-btn {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(128, 128, 148, 0.07);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--border-strong); background: rgba(128, 128, 148, 0.16); }
+    .preset-btn.selected { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+    .preset-btn svg { width: 16px; height: 16px; }
 
     .field { margin-bottom: 14px; }
     .field label {
       display: block;
       font-size: 12.5px;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-bottom: 6px;
     }
     .field input[type="text"],
@@ -522,58 +1078,52 @@
     .field input[type="url"],
     .field textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(128, 128, 148, 0.06);
       color: var(--text);
       font-size: 13.5px;
       font-family: inherit;
       outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .field input:focus, .field textarea:focus { border-color: var(--accent); }
-    .field textarea { resize: vertical; min-height: 76px; }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field textarea { resize: vertical; min-height: 70px; }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .checkbox-row {
+    .checkbox-grid {
       display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .checkbox-row {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       cursor: pointer;
-      margin: 12px 0;
     }
+    .checkbox-row input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
 
-    .color-swatches {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .color-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .swatch {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 50%;
       cursor: pointer;
       border: 2px solid transparent;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .swatch:hover { transform: scale(1.12); }
-    .swatch.selected { border-color: #fff; transform: scale(1.12); }
+    .swatch.selected { border-color: var(--text); transform: scale(1.12); box-shadow: 0 0 0 3px rgba(128, 128, 148, 0.25); }
 
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 5px;
-      line-height: 1.45;
-    }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    .hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; line-height: 1.45; }
 
     .divider {
       text-align: center;
@@ -586,45 +1136,125 @@
       content: "";
       position: absolute;
       top: 50%;
-      width: 36%;
-      height: 1px;
+      width: 38%; height: 1px;
       background: var(--border);
     }
     .divider::before { left: 0; }
     .divider::after { right: 0; }
 
+    /* Command Palette */
+    .cmd-backdrop {
+      align-items: flex-start;
+      padding-top: min(14vh, 110px);
+    }
+    .cmd-modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-modal);
+      animation: modalIn 0.16s ease;
+    }
+    .cmd-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-head svg { width: 18px; height: 18px; color: var(--text-muted); flex-shrink: 0; }
+    .cmd-head input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .cmd-list {
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .cmd-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 8px 10px 5px;
+    }
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13.5px;
+      transition: background 0.12s ease;
+    }
+    .cmd-item.active, .cmd-item:hover { background: var(--accent-soft); }
+    .cmd-item-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .cmd-item-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmd-item-sub { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmd-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: rgba(128, 128, 148, 0.04);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
-      left: 50%;
-      bottom: 28px;
+      left: 50%; bottom: 26px;
       transform: translateX(-50%) translateY(20px);
-      background: #18181b;
-      border: 1px solid var(--border-hover);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 11px 18px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 13.5px;
       font-weight: 500;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-modal);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 200;
+      transition: all 0.24s ease;
+      z-index: 250;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .toast.success { border-color: rgba(16, 185, 129, 0.5); }
-    .toast.error { border-color: rgba(239, 68, 68, 0.5); }
+    .toast.success { border-color: rgba(16, 185, 129, 0.55); }
+    .toast.error { border-color: rgba(239, 68, 68, 0.55); }
 
-    @media (max-width: 600px) {
-      .container { padding: 28px 16px 90px; }
-      .profile-info h1 { font-size: 22px; }
+    @media (max-width: 680px) {
+      .container { padding: 18px 15px 96px; }
+      .hero { padding: 22px 20px; }
+      .hero-stats { width: 100%; justify-content: space-between; }
+      .stat-box { flex: 1; }
       .search-wrap { max-width: 100%; }
       .field-row { grid-template-columns: 1fr; }
+      .cmd-trigger .cmd-text { display: none; }
     }
   </style>
 </head>
 <body>
+  <!-- Ambient Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
 
   <div class="container">
     <!-- Admin Bar -->
@@ -632,38 +1262,90 @@
       <div id="adminBadge" class="admin-badge">
         <span class="dot"></span>
         <span id="adminModeText">Yönetici Modu</span>
+        <span class="admin-hint">• Kartları sürükleyip sıralayabilirsin</span>
       </div>
       <div class="admin-actions">
         <button class="btn btn-primary" id="btnAddCard">+ Yeni Kart</button>
         <button class="btn" id="btnEditProfile">Profil</button>
+        <button class="btn" id="btnBackup" title="JSON Yedekle / Yükle">Yedek</button>
         <button class="btn btn-success" id="btnPublish">
-          <span class="dirty-dot"></span>
+          <span class="dirty-pill"></span>
           <span id="publishText">GitHub'a Yayınla</span>
         </button>
         <button class="btn btn-danger" id="btnLogout">Çıkış</button>
       </div>
     </div>
 
-    <!-- Hero -->
+    <!-- Top Utility Bar -->
+    <nav class="topbar">
+      <div class="topbar-left">
+        <div class="greeting-chip">
+          <span id="greetingText">Merhaba</span>
+          <span>•</span>
+          <span class="clock-inline">
+            <span class="time" id="clockTime">--:--</span>
+            <span id="clockDate">---</span>
+          </span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="cmd-trigger" id="btnOpenCmd" title="Komut Paleti (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-text">Hızlı Komut</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" id="btnToggleView" title="Görünüm Değiştir (Bento / Liste)" aria-label="Görünüm Değiştir">
+          <svg id="viewIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="icon-btn" id="btnToggleTheme" title="Tema Değiştir (Koyu / Açık)" aria-label="Tema Değiştir">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Profile Card -->
     <header class="hero">
       <div class="profile">
-        <div class="avatar" id="profileAvatar">D</div>
+        <div class="avatar-ring">
+          <div class="avatar" id="profileAvatar">D</div>
+        </div>
         <div class="profile-info">
           <h1>
-            <span id="profileName">Kişisel Panelim</span>
-            <span class="status-pill" id="profileStatus">Çevrimiçi</span>
+            <span id="profileName">Dashboard</span>
+            <span class="status-pill" id="profileStatus">Aktif</span>
           </h1>
-          <p id="profileBio">Projelerim, sık kullandığım bağlantılar ve araçlarım tek bir yerde.</p>
+          <p id="profileBio">Projelerim, faydalı araçlar ve sık kullandığım bağlantılar tek bir panelde.</p>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="statTotal">0</div>
+          <div class="stat-lbl">Bağlantı</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statCats">0</div>
+          <div class="stat-lbl">Kategori</div>
         </div>
       </div>
     </header>
 
-    <!-- Controls -->
+    <!-- Pinned Quick Access -->
+    <section class="pinned-section" id="pinnedSection">
+      <div class="section-label">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Sabitlenenler
+      </div>
+      <div class="pinned-row" id="pinnedRow"></div>
+    </section>
+
+    <!-- Filter & Search Controls -->
     <section class="controls">
       <div class="categories" id="categoryList"></div>
       <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Kartlarda ara..." autocomplete="off" />
-        <span class="search-kbd">/</span>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Kartlarda filtrele..." autocomplete="off" />
+        <span class="kbd search-kbd">/</span>
       </div>
     </section>
 
@@ -671,8 +1353,29 @@
     <main class="grid" id="cardGrid"></main>
   </div>
 
-  <!-- Admin Lock Button -->
-  <button class="lock-fab" id="btnOpenLogin" title="Yönetici Girişi">🔒</button>
+  <!-- Admin Lock Trigger -->
+  <button class="lock-fab" id="btnOpenLogin" title="Yönetici Girişi" aria-label="Yönetici Girişi">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+  </button>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop cmd-backdrop" id="cmdModal">
+    <div class="cmd-modal" role="dialog" aria-label="Komut Paleti">
+      <div class="cmd-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmdInput" placeholder="Site ara veya komut yaz..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-foot">
+        <span><span class="kbd">↑</span> <span class="kbd">↓</span> gezin • <span class="kbd">↵</span> aç</span>
+        <span>Dashboard Command</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Login Modal -->
   <div class="modal-backdrop" id="loginModal">
@@ -697,11 +1400,11 @@
           <input type="text" id="ghBranch" value="main" required />
         </div>
         <div class="field">
-          <label for="ghToken">GitHub Personal Access Token (Şifre)</label>
+          <label for="ghToken">GitHub Personal Access Token</label>
           <input type="password" id="ghToken" placeholder="github_pat_..." required />
-          <p class="hint">Sadece bu repo için <b>Contents: Read and write</b> iznine sahip Fine-Grained Token girin. Token sunucuya gitmez, sadece tarayıcınızdan GitHub API'ye istek atar.</p>
+          <p class="hint">Sadece bu repo için <b>Contents: Read and write</b> iznine sahip Fine-Grained Token girin. Token sunucuya gitmez, doğrudan tarayıcıdan GitHub API'ye istek atar.</p>
         </div>
-        <label class="checkbox-row">
+        <label class="checkbox-row" style="margin-bottom:14px;">
           <input type="checkbox" id="rememberAuth" checked />
           Bu tarayıcıda oturumu hatırla
         </label>
@@ -709,8 +1412,8 @@
       </form>
 
       <div class="divider">veya</div>
-      <button type="button" class="btn" style="width:100%;" id="btnDemoMode">Yerel Test Modunda Aç (Şifresiz Önizleme)</button>
-      <p class="hint" style="text-align:center; margin-top:8px;">Test modunda değişiklikler yalnızca kendi tarayıcınızda saklanır.</p>
+      <button type="button" class="btn" style="width:100%;" id="btnDemoMode">Yerel Test Modunda Aç (Şifresiz)</button>
+      <p class="hint" style="text-align:center; margin-top:8px;">Test modunda değişiklikler yalnızca bu tarayıcıda saklanır.</p>
     </div>
   </div>
 
@@ -721,39 +1424,56 @@
         <h2 id="cardModalTitle">Yeni Kart Ekle</h2>
         <button class="close-x" data-close="cardModal">&times;</button>
       </div>
+
+      <!-- Live Mini Preview -->
+      <div class="live-preview-box" id="livePreviewBox">
+        <div class="card-icon" id="previewIcon" style="width:44px;height:44px;"></div>
+        <div class="preview-meta">
+          <div class="preview-title" id="previewTitle">Kart Başlığı</div>
+          <div class="preview-sub" id="previewUrl">example.com</div>
+        </div>
+      </div>
+
       <form id="cardForm">
         <input type="hidden" id="cardId" />
-        <div class="field">
-          <label for="cardTitle">Başlık *</label>
-          <input type="text" id="cardTitle" placeholder="Örn: GitHub Profilim" required />
+        <div class="field-row">
+          <div class="field">
+            <label for="cardTitle">Başlık *</label>
+            <input type="text" id="cardTitle" placeholder="Örn: Math Portal" required />
+          </div>
+          <div class="field">
+            <label for="cardCat">Kategori</label>
+            <input type="text" id="cardCat" list="catSuggestions" placeholder="Kişisel" />
+            <datalist id="catSuggestions"></datalist>
+          </div>
         </div>
         <div class="field">
           <label for="cardUrl">Bağlantı (URL) *</label>
-          <input type="text" id="cardUrl" placeholder="https://github.com/..." required />
+          <input type="text" id="cardUrl" placeholder="https://..." required />
         </div>
         <div class="field">
           <label for="cardDesc">Açıklama</label>
-          <textarea id="cardDesc" placeholder="Bu bağlantı hakkında kısa bir açıklama..."></textarea>
+          <textarea id="cardDesc" placeholder="Bu bağlantı hakkında kısa bir not..."></textarea>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="cardCat">Kategori</label>
-            <input type="text" id="cardCat" list="catSuggestions" placeholder="Projeler" />
-            <datalist id="catSuggestions"></datalist>
-          </div>
-          <div class="field">
-            <label for="cardIcon">İkon (Emoji veya boş)</label>
-            <input type="text" id="cardIcon" placeholder="🚀 (boşsa site ikonu)" />
-          </div>
+        <div class="field">
+          <label for="cardIcon">İkon (Boş = Otomatik Favicon | Emoji, Görsel URL veya &lt;svg&gt;)</label>
+          <input type="text" id="cardIcon" placeholder="Boş bırak, emoji yaz, URL ya da <svg> yapıştır" />
+          <div class="preset-picker" id="presetPicker"></div>
         </div>
         <div class="field">
           <label>Vurgu Rengi</label>
           <div class="color-swatches" id="colorSwatches"></div>
         </div>
-        <label class="checkbox-row">
-          <input type="checkbox" id="cardWide" />
-          Geniş kart olarak göster (masaüstünde 2 sütun kaplar)
-        </label>
+        <div class="checkbox-grid">
+          <label class="checkbox-row">
+            <input type="checkbox" id="cardWide" />
+            Geniş kart (2 sütun)
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="cardPinned" />
+            Üste sabitle (★)
+          </label>
+        </div>
         <div class="modal-footer">
           <button type="button" class="btn" data-close="cardModal">İptal</button>
           <button type="submit" class="btn btn-primary">Kaydet</button>
@@ -766,7 +1486,7 @@
   <div class="modal-backdrop" id="profileModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>Profil Bilgilerini Düzenle</h2>
+        <h2>Profil Bilgileri</h2>
         <button class="close-x" data-close="profileModal">&times;</button>
       </div>
       <form id="profileForm">
@@ -781,10 +1501,10 @@
         <div class="field-row">
           <div class="field">
             <label for="editStatus">Durum Rozeti (boşsa gizlenir)</label>
-            <input type="text" id="editStatus" placeholder="Örn: Aktif / Geliştiriyor" />
+            <input type="text" id="editStatus" placeholder="Örn: Aktif" />
           </div>
           <div class="field">
-            <label for="editAvatar">Avatar Görsel URL (opsiyonel)</label>
+            <label for="editAvatar">Avatar Görsel URL</label>
             <input type="text" id="editAvatar" placeholder="https://github.com/user.png" />
           </div>
         </div>
@@ -796,11 +1516,28 @@
     </div>
   </div>
 
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Yedekleme (data.json)</h2>
+        <button class="close-x" data-close="backupModal">&times;</button>
+      </div>
+      <p class="hint" style="margin-bottom:16px;">Mevcut tüm profil ve kart verilerini <code>data.json</code> olarak indirebilir veya daha önce aldığın bir yedeği yükleyebilirsin.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btnExportJson" style="flex:1;">JSON İndir</button>
+        <label class="btn" style="flex:1; cursor:pointer;">
+          JSON Yükle
+          <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
   <script>
-    // İstersen özel domain kullanıyorsan burayı manuel doldurabilirsin; github.io'da otomatik algılanır.
     const CONFIG = {
       defaultOwner: '',
       defaultRepo: '',
@@ -809,12 +1546,32 @@
     };
 
     const COLORS = {
-      indigo:  { hex: '#6366f1', glow: 'rgba(99, 102, 241, 0.18)',  border: 'rgba(99, 102, 241, 0.45)' },
-      emerald: { hex: '#10b981', glow: 'rgba(16, 185, 129, 0.16)',  border: 'rgba(16, 185, 129, 0.45)' },
-      cyan:    { hex: '#06b6d4', glow: 'rgba(6, 182, 212, 0.16)',   border: 'rgba(6, 182, 212, 0.45)' },
-      purple:  { hex: '#a855f7', glow: 'rgba(168, 85, 247, 0.18)',  border: 'rgba(168, 85, 247, 0.45)' },
-      amber:   { hex: '#f59e0b', glow: 'rgba(245, 158, 11, 0.16)',  border: 'rgba(245, 158, 11, 0.45)' },
-      rose:    { hex: '#f43f5e', glow: 'rgba(244, 63, 94, 0.16)',   border: 'rgba(244, 63, 94, 0.45)' }
+      indigo:  { hex: '#818cf8', glow: 'rgba(99, 102, 241, 0.22)',  border: 'rgba(99, 102, 241, 0.48)' },
+      emerald: { hex: '#34d399', glow: 'rgba(16, 185, 129, 0.20)',  border: 'rgba(16, 185, 129, 0.48)' },
+      cyan:    { hex: '#22d3ee', glow: 'rgba(6, 182, 212, 0.20)',   border: 'rgba(6, 182, 212, 0.48)' },
+      purple:  { hex: '#c084fc', glow: 'rgba(168, 85, 247, 0.22)',  border: 'rgba(168, 85, 247, 0.48)' },
+      amber:   { hex: '#fbbf24', glow: 'rgba(245, 158, 11, 0.20)',  border: 'rgba(245, 158, 11, 0.48)' },
+      rose:    { hex: '#fb7185', glow: 'rgba(244, 63, 94, 0.20)',   border: 'rgba(244, 63, 94, 0.48)' },
+      blue:    { hex: '#60a5fa', glow: 'rgba(59, 130, 246, 0.20)',  border: 'rgba(59, 130, 246, 0.48)' },
+      zinc:    { hex: '#a1a1aa', glow: 'rgba(161, 161, 170, 0.16)', border: 'rgba(161, 161, 170, 0.38)' }
+    };
+
+    // Hazır vektör ikonlar (Lucide tarzı)
+    const ICON_PRESETS = {
+      code:     '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+      terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+      calc:     '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+      book:     '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+      globe:    '<circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+      rocket:   '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>',
+      folder:   '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+      cpu:      '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+      music:    '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+      gamepad:  '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>',
+      shield:   '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>',
+      wallet:   '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+      grad:     '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'
     };
 
     const DEFAULT_DATA = {
@@ -831,9 +1588,10 @@
           url: 'https://github.com',
           description: 'Açık kaynak projelerim, depolarım ve katkılarım.',
           category: 'Projeler',
-          icon: '💻',
+          icon: '',
           color: 'indigo',
-          wide: true
+          wide: true,
+          pinned: true
         },
         {
           id: 'c2',
@@ -841,9 +1599,10 @@
           url: 'https://example.com',
           description: 'Sağ alttaki kilit ikonundan giriş yaparak bu kartı düzenleyebilir veya silebilirsin.',
           category: 'Projeler',
-          icon: '🚀',
+          icon: 'preset:rocket',
           color: 'emerald',
-          wide: false
+          wide: false,
+          pinned: false
         },
         {
           id: 'c3',
@@ -851,9 +1610,10 @@
           url: 'https://linkedin.com',
           description: 'Profesyonel bağlantılar ve iletişim kanalları.',
           category: 'Sosyal',
-          icon: '🔗',
+          icon: '',
           color: 'cyan',
-          wide: false
+          wide: false,
+          pinned: false
         }
       ]
     };
@@ -862,16 +1622,21 @@
       data: structuredClone(DEFAULT_DATA),
       selectedCategory: 'Tümü',
       searchQuery: '',
-      mode: null, // 'github' | 'demo' | null
-      auth: null, // { owner, repo, branch, token }
+      mode: null,
+      auth: null,
       fileSha: null,
       dirty: false,
-      selectedColor: 'indigo'
+      selectedColor: 'indigo',
+      viewMode: localStorage.getItem('dash_view') || 'grid',
+      theme: localStorage.getItem('dash_theme') || 'dark',
+      cmdActiveIdx: 0,
+      cmdItems: [],
+      draggedId: null
     };
 
     const $ = (id) => document.getElementById(id);
 
-    // UTF-8 güvenli Base64 (Türkçe karakterler ve emojiler için)
+    // Helpers
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let binary = '';
@@ -897,7 +1662,7 @@
     function safeUrl(url) {
       const trimmed = String(url || '').trim();
       if (!trimmed || /^javascript:/i.test(trimmed)) return '#';
-      if (/^(https?:\/\/|mailto:)/i.test(trimmed)) return trimmed;
+      if (/^(https?:\/\/|mailto:|data:image\/)/i.test(trimmed)) return trimmed;
       return 'https://' + trimmed;
     }
 
@@ -905,8 +1670,14 @@
       try {
         return new URL(safeUrl(url)).hostname.replace(/^www\./, '');
       } catch {
-        return url;
+        return url || 'example.com';
       }
+    }
+
+    // Raw <svg> metnini XSS'e karşı güvenli <img> data URI'sine dönüştürür
+    function svgStringToDataUrl(svgStr) {
+      const cleaned = svgStr.replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cleaned);
     }
 
     function getFaviconSources(url) {
@@ -915,13 +1686,23 @@
         const host = parsed.hostname;
         const origin = parsed.origin;
         return [
-          `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(origin)}&size=64`,
-          `https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`,
-          `${origin}/favicon.ico`
+          `${origin}/favicon.svg`,
+          `${origin}/favicon.png`,
+          `${origin}/apple-touch-icon.png`,
+          `${origin}/favicon.ico`,
+          `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`,
+          `https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`
         ];
       } catch {
         return [];
       }
+    }
+
+    function replaceWithMonogram(img) {
+      const span = document.createElement('span');
+      span.className = 'card-monogram';
+      span.textContent = img.dataset.initial || '•';
+      img.replaceWith(span);
     }
 
     window.handleFaviconError = function (img) {
@@ -931,9 +1712,75 @@
         img.dataset.fallbacks = fallbacks.join('|');
         img.src = next;
       } else {
-        img.outerHTML = '🔗';
+        replaceWithMonogram(img);
       }
     };
+
+    window.handleFaviconLoad = function (img) {
+      if (img.src.includes('google.com/s2/favicons') && img.naturalWidth <= 16 && img.naturalHeight <= 16) {
+        handleFaviconError(img);
+      }
+    };
+
+    function buildIconHtml(iconVal, url, title) {
+      const trimmed = String(iconVal || '').trim();
+      const initial = (String(title || '').trim().charAt(0) || '•').toUpperCase();
+
+      if (trimmed) {
+        if (trimmed.startsWith('preset:')) {
+          const key = trimmed.slice(7);
+          if (ICON_PRESETS[key]) {
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON_PRESETS[key]}</svg>`;
+          }
+        }
+        if (/^<svg[\s>]/i.test(trimmed)) {
+          return `<img src="${escapeHtml(svgStringToDataUrl(trimmed))}" data-initial="${escapeHtml(initial)}" alt="" onerror="handleFaviconError(this)" />`;
+        }
+        if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) {
+          return `<img src="${escapeHtml(trimmed)}" data-initial="${escapeHtml(initial)}" alt="" referrerpolicy="no-referrer" onerror="handleFaviconError(this)" />`;
+        }
+        return escapeHtml(trimmed);
+      }
+
+      const sources = getFaviconSources(url);
+      if (sources.length > 0) {
+        const [first, ...rest] = sources;
+        return `<img src="${escapeHtml(first)}" data-fallbacks="${escapeHtml(rest.join('|'))}" data-initial="${escapeHtml(initial)}" alt="" referrerpolicy="no-referrer" onload="handleFaviconLoad(this)" onerror="handleFaviconError(this)" />`;
+      }
+      return `<span class="card-monogram">${escapeHtml(initial)}</span>`;
+    }
+
+    // Clock & Greeting
+    function updateClock() {
+      const now = new Date();
+      const h = now.getHours();
+      let greet = 'İyi geceler';
+      if (h >= 5 && h < 12) greet = 'Günaydın';
+      else if (h >= 12 && h < 18) greet = 'İyi günler';
+      else if (h >= 18 && h < 23) greet = 'İyi akşamlar';
+
+      $('greetingText').textContent = greet;
+      $('clockTime').textContent = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      $('clockDate').textContent = now.toLocaleDateString('tr-TR', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    // Theme & View
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      $('themeIcon').innerHTML =
+        state.theme === 'dark'
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    function applyViewMode() {
+      $('cardGrid').classList.toggle('list-view', state.viewMode === 'list');
+      $('btnToggleView').classList.toggle('active', state.viewMode === 'list');
+      $('viewIcon').innerHTML =
+        state.viewMode === 'list'
+          ? '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'
+          : '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>';
+    }
 
     function detectGitHubRepo() {
       const host = window.location.hostname;
@@ -952,7 +1799,7 @@
       el.textContent = msg;
       el.className = `toast show ${type}`;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
     }
 
     function openModal(id) { $(id).classList.add('open'); }
@@ -963,10 +1810,10 @@
       $('btnPublish').classList.toggle('has-changes', flag);
     }
 
+    // Main Render
     function render() {
       const { profile, cards } = state.data;
 
-      // Profile
       document.title = profile.name || 'Dashboard';
       $('profileName').textContent = profile.name || 'Dashboard';
       $('profileBio').textContent = profile.bio || '';
@@ -986,14 +1833,44 @@
         avatarEl.textContent = (profile.name || 'D').trim().charAt(0).toUpperCase();
       }
 
-      // Categories
-      const cats = ['Tümü', ...new Set(cards.map((c) => c.category || 'Genel'))];
+      // Counts & Stats
+      const counts = { Tümü: cards.length };
+      cards.forEach((c) => {
+        const cat = c.category || 'Genel';
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+      const cats = Object.keys(counts);
       if (!cats.includes(state.selectedCategory)) state.selectedCategory = 'Tümü';
 
+      $('statTotal').textContent = cards.length;
+      $('statCats').textContent = Math.max(0, cats.length - 1);
+
+      // Pinned Dock
+      const pinnedCards = cards.filter((c) => c.pinned);
+      const pinnedSec = $('pinnedSection');
+      if (pinnedCards.length > 0 && !state.searchQuery.trim() && state.selectedCategory === 'Tümü') {
+        pinnedSec.classList.add('visible');
+        $('pinnedRow').innerHTML = pinnedCards
+          .map((c) => {
+            const theme = COLORS[c.color] || COLORS.indigo;
+            const url = safeUrl(c.url);
+            return `
+              <a class="pin-chip" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--card-hex:${theme.hex}; --card-glow:${theme.glow}; --card-border:${theme.border};">
+                <span class="pin-icon">${buildIconHtml(c.icon, url, c.title)}</span>
+                <span>${escapeHtml(c.title)}</span>
+              </a>
+            `;
+          })
+          .join('');
+      } else {
+        pinnedSec.classList.remove('visible');
+      }
+
+      // Categories
       $('categoryList').innerHTML = cats
         .map(
           (cat) =>
-            `<button class="cat-pill ${cat === state.selectedCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+            `<button class="cat-pill ${cat === state.selectedCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} <span class="cat-count">${counts[cat]}</span></button>`
         )
         .join('');
 
@@ -1017,52 +1894,53 @@
 
       const grid = $('cardGrid');
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Gösterilecek kart bulunamadı.</div>`;
+        grid.innerHTML = `<div class="empty-state">Aramanla eşleşen bağlantı bulunamadı.</div>`;
         return;
       }
 
+      const isAdmin = Boolean(state.mode);
+
       grid.innerHTML = filtered
-        .map((card) => {
+        .map((card, i) => {
           const theme = COLORS[card.color] || COLORS.indigo;
           const url = safeUrl(card.url);
-
-          let iconHtml;
-          if (card.icon && card.icon.trim()) {
-            iconHtml = escapeHtml(card.icon.trim());
-          } else {
-            const sources = getFaviconSources(url);
-            if (sources.length > 0) {
-              const [first, ...rest] = sources;
-              iconHtml = `<img src="${escapeHtml(first)}" data-fallbacks="${escapeHtml(rest.join('|'))}" alt="" referrerpolicy="no-referrer" onerror="handleFaviconError(this)" />`;
-            } else {
-              iconHtml = '🔗';
-            }
-          }
+          const iconHtml = buildIconHtml(card.icon, url, card.title);
 
           return `
-            <article class="card ${card.wide ? 'wide' : ''}" style="--card-glow:${theme.glow}; --card-border:${theme.border};">
+            <article class="card ${card.wide ? 'wide' : ''}" data-id="${escapeHtml(card.id)}" ${isAdmin ? 'draggable="true"' : ''} style="--card-hex:${theme.hex}; --card-glow:${theme.glow}; --card-border:${theme.border}; animation-delay:${Math.min(i * 30, 240)}ms;">
+              <div class="card-quick-actions">
+                <button type="button" class="copy-btn" data-copy="${escapeHtml(url)}" title="Bağlantıyı kopyala" aria-label="Bağlantıyı kopyala">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+                <span class="card-arrow">↗</span>
+              </div>
+
               <a class="card-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
                 <div class="card-top">
                   <div class="card-icon">${iconHtml}</div>
-                  <span class="card-arrow">↗</span>
                 </div>
-                <div>
-                  <h3 class="card-title">${escapeHtml(card.title)}</h3>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <h3 class="card-title">${escapeHtml(card.title)}</h3>
+                    ${card.pinned ? '<span class="pin-star" title="Sabitlendi">★</span>' : ''}
+                  </div>
                   ${card.description ? `<p class="card-desc">${escapeHtml(card.description)}</p>` : ''}
                 </div>
                 <div class="card-footer">
-                  <span class="card-cat">${escapeHtml(card.category || 'Genel')}</span>
+                  <span class="card-cat"><span class="card-cat-dot"></span>${escapeHtml(card.category || 'Genel')}</span>
                   <span class="card-host">${escapeHtml(getHostname(url))}</span>
                 </div>
               </a>
+
               <div class="card-admin-tools">
                 <div style="display:flex; gap:4px;">
-                  <button class="mini-btn" data-action="move-left" data-id="${escapeHtml(card.id)}" title="Sola taşı">←</button>
-                  <button class="mini-btn" data-action="move-right" data-id="${escapeHtml(card.id)}" title="Sağa taşı">→</button>
+                  <button type="button" class="mini-btn" data-action="move-left" data-id="${escapeHtml(card.id)}" title="Sola taşı">←</button>
+                  <button type="button" class="mini-btn" data-action="move-right" data-id="${escapeHtml(card.id)}" title="Sağa taşı">→</button>
+                  <button type="button" class="mini-btn ${card.pinned ? 'pinned' : ''}" data-action="toggle-pin" data-id="${escapeHtml(card.id)}" title="Sabitle">★</button>
                 </div>
                 <div style="display:flex; gap:4px;">
-                  <button class="mini-btn" data-action="edit" data-id="${escapeHtml(card.id)}">Düzenle</button>
-                  <button class="mini-btn del" data-action="delete" data-id="${escapeHtml(card.id)}">Sil</button>
+                  <button type="button" class="mini-btn" data-action="edit" data-id="${escapeHtml(card.id)}">Düzenle</button>
+                  <button type="button" class="mini-btn del" data-action="delete" data-id="${escapeHtml(card.id)}">Sil</button>
                 </div>
               </div>
             </article>
@@ -1071,16 +1949,124 @@
         .join('');
     }
 
+    // Command Palette
+    function openCommandPalette() {
+      $('cmdInput').value = '';
+      state.cmdActiveIdx = 0;
+      renderCommandList();
+      openModal('cmdModal');
+      setTimeout(() => $('cmdInput').focus(), 30);
+    }
+
+    function renderCommandList() {
+      const q = $('cmdInput').value.toLowerCase().trim();
+      const cardMatches = state.data.cards
+        .filter(
+          (c) =>
+            !q ||
+            (c.title || '').toLowerCase().includes(q) ||
+            (c.description || '').toLowerCase().includes(q) ||
+            (c.category || '').toLowerCase().includes(q) ||
+            (c.url || '').toLowerCase().includes(q)
+        )
+        .map((c) => ({
+          type: 'card',
+          title: c.title,
+          sub: getHostname(c.url),
+          url: safeUrl(c.url),
+          icon: buildIconHtml(c.icon, safeUrl(c.url), c.title),
+          theme: COLORS[c.color] || COLORS.indigo
+        }));
+
+      const actions = [
+        { type: 'action', id: 'theme', title: state.theme === 'dark' ? 'Açık Temaya Geç' : 'Koyu Temaya Geç', sub: 'Görünüm' },
+        { type: 'action', id: 'view', title: state.viewMode === 'grid' ? 'Kompakt Liste Görünümü' : 'Bento Grid Görünümü', sub: 'Yerleşim' },
+        ...(state.mode
+          ? [
+              { type: 'action', id: 'add-card', title: 'Yeni Kart Ekle', sub: 'Yönetici' },
+              { type: 'action', id: 'publish', title: "Değişiklikleri Yayınla", sub: 'Yönetici' }
+            ]
+          : [{ type: 'action', id: 'login', title: 'Yönetici Girişi Yap', sub: 'Sistem' }])
+      ].filter((a) => !q || a.title.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q));
+
+      state.cmdItems = [...cardMatches, ...actions];
+      if (state.cmdActiveIdx >= state.cmdItems.length) state.cmdActiveIdx = 0;
+
+      if (state.cmdItems.length === 0) {
+        $('cmdList').innerHTML = `<div style="padding:28px; text-align:center; color:var(--text-muted); font-size:13.5px;">Sonuç bulunamadı.</div>`;
+        return;
+      }
+
+      let html = '';
+      let idx = 0;
+
+      if (cardMatches.length > 0) {
+        html += `<div class="cmd-group-title">Bağlantılar</div>`;
+        cardMatches.forEach((item) => {
+          const cur = idx++;
+          html += `
+            <div class="cmd-item ${cur === state.cmdActiveIdx ? 'active' : ''}" data-cmd-idx="${cur}" style="--card-hex:${item.theme.hex}; --card-glow:${item.theme.glow};">
+              <div class="cmd-item-left">
+                <span class="pin-icon">${item.icon}</span>
+                <div>
+                  <div class="cmd-item-title">${escapeHtml(item.title)}</div>
+                  <div class="cmd-item-sub">${escapeHtml(item.sub)}</div>
+                </div>
+              </div>
+              <span class="kbd">↗</span>
+            </div>`;
+        });
+      }
+
+      if (actions.length > 0) {
+        html += `<div class="cmd-group-title">Hızlı Komutlar</div>`;
+        actions.forEach((item) => {
+          const cur = idx++;
+          html += `
+            <div class="cmd-item ${cur === state.cmdActiveIdx ? 'active' : ''}" data-cmd-idx="${cur}">
+              <div class="cmd-item-left">
+                <span class="pin-icon">⚡</span>
+                <div class="cmd-item-title">${escapeHtml(item.title)}</div>
+              </div>
+              <span class="cmd-item-sub">${escapeHtml(item.sub)}</span>
+            </div>`;
+        });
+      }
+
+      $('cmdList').innerHTML = html;
+      const activeEl = $('cmdList').querySelector('.cmd-item.active');
+      if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+    }
+
+    function executeCmdItem(index) {
+      const item = state.cmdItems[index];
+      if (!item) return;
+      closeModal('cmdModal');
+
+      if (item.type === 'card') {
+        window.open(item.url, '_blank', 'noopener,noreferrer');
+      } else if (item.id === 'theme') {
+        toggleTheme();
+      } else if (item.id === 'view') {
+        toggleViewMode();
+      } else if (item.id === 'add-card') {
+        openCardModal(null);
+      } else if (item.id === 'publish') {
+        publishChanges();
+      } else if (item.id === 'login') {
+        $('btnOpenLogin').click();
+      }
+    }
+
+    // Admin Mode & GitHub API
     function enterAdminMode(mode, auth = null) {
       state.mode = mode;
       state.auth = auth;
       document.body.classList.add('is-admin');
       $('adminBar').classList.add('active');
       $('adminBadge').classList.toggle('demo', mode === 'demo');
-      $('adminModeText').textContent =
-        mode === 'demo' ? 'Yerel Test Modu' : `Yönetici: ${auth.owner}/${auth.repo}`;
-      $('publishText').textContent =
-        mode === 'demo' ? 'Tarayıcıya Kaydet' : "GitHub'a Yayınla";
+      $('adminModeText').textContent = mode === 'demo' ? 'Yerel Test Modu' : `${auth.owner}/${auth.repo}`;
+      $('publishText').textContent = mode === 'demo' ? 'Tarayıcıya Kaydet' : "GitHub'a Yayınla";
     }
 
     function logoutAdmin() {
@@ -1091,10 +2077,10 @@
       localStorage.removeItem('dash_gh_auth');
       document.body.classList.remove('is-admin');
       $('adminBar').classList.remove('active');
+      render();
       showToast('Yönetici oturumu kapatıldı.');
     }
 
-    // GitHub API İşlemleri
     async function ghFetch(url, token, options = {}) {
       return fetch(url, {
         ...options,
@@ -1124,11 +2110,8 @@
       }
 
       if (res.status === 404) {
-        // data.json henüz yoksa repo erişimini doğrula
         const repoRes = await ghFetch(`https://api.github.com/repos/${owner}/${repo}`, token);
-        if (!repoRes.ok) {
-          throw new Error('Repo bulunamadı veya token yetkisiz.');
-        }
+        if (!repoRes.ok) throw new Error('Repo bulunamadı veya token yetkisiz.');
         state.fileSha = null;
         return true;
       }
@@ -1143,7 +2126,7 @@
       if (state.mode === 'demo') {
         localStorage.setItem('dash_demo_data', JSON.stringify(state.data));
         setDirty(false);
-        showToast('Yerel tarayıcıya kaydedildi (Demo Modu).', 'success');
+        showToast('Yerel tarayıcıya kaydedildi.', 'success');
         return;
       }
 
@@ -1155,7 +2138,6 @@
       $('publishText').textContent = 'Yayınlanıyor...';
 
       try {
-        // Çakışma olmaması için en güncel SHA'yı çek
         const checkRes = await ghFetch(`${contentUrl}?ref=${encodeURIComponent(branch)}`, token);
         if (checkRes.ok) {
           const checkJson = await checkRes.json();
@@ -1185,7 +2167,7 @@
         const result = await putRes.json();
         state.fileSha = result.content.sha;
         setDirty(false);
-        showToast("GitHub'a yayınlandı! 30-60 sn içinde herkese güncellenir.", 'success');
+        showToast("GitHub'a yayınlandı! 30-60 sn içinde güncellenir.", 'success');
       } catch (err) {
         showToast('Hata: ' + err.message, 'error');
       } finally {
@@ -1194,7 +2176,7 @@
       }
     }
 
-    // Color Swatches
+    // Modal Controls & Live Preview
     function renderSwatches() {
       $('colorSwatches').innerHTML = Object.entries(COLORS)
         .map(
@@ -1202,6 +2184,35 @@
             `<button type="button" class="swatch ${state.selectedColor === key ? 'selected' : ''}" data-color="${key}" style="background:${val.hex};" title="${key}"></button>`
         )
         .join('');
+    }
+
+    function renderPresetPicker() {
+      const current = $('cardIcon').value.trim();
+      $('presetPicker').innerHTML = Object.entries(ICON_PRESETS)
+        .map(
+          ([key, path]) => `
+            <button type="button" class="preset-btn ${current === 'preset:' + key ? 'selected' : ''}" data-preset="preset:${key}" title="${key}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>
+            </button>`
+        )
+        .join('');
+    }
+
+    function updateLivePreview() {
+      const theme = COLORS[state.selectedColor] || COLORS.indigo;
+      const title = $('cardTitle').value.trim() || 'Kart Başlığı';
+      const url = $('cardUrl').value.trim();
+      const icon = $('cardIcon').value.trim();
+
+      const box = $('livePreviewBox');
+      box.style.setProperty('--prev-glow', theme.glow);
+      box.style.setProperty('--card-hex', theme.hex);
+      box.style.setProperty('--card-glow', theme.glow);
+
+      $('previewTitle').textContent = title;
+      $('previewUrl').textContent = url ? getHostname(url) : 'example.com';
+      $('previewIcon').innerHTML = buildIconHtml(icon, url, title);
+      renderPresetPicker();
     }
 
     function openCardModal(card = null) {
@@ -1213,26 +2224,134 @@
       $('cardCat').value = card ? card.category || '' : '';
       $('cardIcon').value = card ? card.icon || '' : '';
       $('cardWide').checked = Boolean(card && card.wide);
+      $('cardPinned').checked = Boolean(card && card.pinned);
       state.selectedColor = (card && card.color) || 'indigo';
       renderSwatches();
+      updateLivePreview();
       openModal('cardModal');
-      setTimeout(() => $('cardTitle').focus(), 50);
+      setTimeout(() => $('cardTitle').focus(), 40);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('dash_theme', state.theme);
+      applyTheme();
+    }
+
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === 'grid' ? 'list' : 'grid';
+      localStorage.setItem('dash_view', state.viewMode);
+      applyViewMode();
     }
 
     // Event Listeners
-    $('categoryList').addEventListener('click', (e) => {
-      const btn = e.target.closest('.cat-pill');
-      if (!btn) return;
-      state.selectedCategory = btn.dataset.cat;
-      render();
+    $('btnToggleTheme').addEventListener('click', toggleTheme);
+    $('btnToggleView').addEventListener('click', toggleViewMode);
+    $('btnOpenCmd').addEventListener('click', openCommandPalette);
+
+    $('cmdInput').addEventListener('input', () => {
+      state.cmdActiveIdx = 0;
+      renderCommandList();
     });
 
-    $('searchInput').addEventListener('input', (e) => {
-      state.searchQuery = e.target.value;
-      render();
+    $('cmdInput').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        state.cmdActiveIdx = (state.cmdActiveIdx + 1) % Math.max(1, state.cmdItems.length);
+        renderCommandList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        state.cmdActiveIdx = (state.cmdActiveIdx - 1 + state.cmdItems.length) % Math.max(1, state.cmdItems.length);
+        renderCommandList();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        executeCmdItem(state.cmdActiveIdx);
+      }
     });
 
-    $('cardGrid').addEventListener('click', (e) => {
+    $('cmdList').addEventListener('click', (e) => {
+      const item = e.target.closest('[data-cmd-idx]');
+      if (!item) return;
+      executeCmdItem(Number(item.dataset.cmdIdx));
+    });
+
+    // Cursor spotlight
+    $('cardGrid').addEventListener('mousemove', (e) => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+
+    // Drag & Drop Reorder in Admin Mode
+    $('cardGrid').addEventListener('dragstart', (e) => {
+      if (!state.mode) return;
+      const card = e.target.closest('.card');
+      if (!card) return;
+      state.draggedId = card.dataset.id;
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    $('cardGrid').addEventListener('dragover', (e) => {
+      if (!state.mode || !state.draggedId) return;
+      const card = e.target.closest('.card');
+      if (!card || card.dataset.id === state.draggedId) return;
+      e.preventDefault();
+      card.classList.add('drag-over');
+    });
+
+    $('cardGrid').addEventListener('dragleave', (e) => {
+      const card = e.target.closest('.card');
+      if (card) card.classList.remove('drag-over');
+    });
+
+    $('cardGrid').addEventListener('drop', (e) => {
+      if (!state.mode || !state.draggedId) return;
+      const target = e.target.closest('.card');
+      if (!target) return;
+      e.preventDefault();
+      target.classList.remove('drag-over');
+
+      const fromIdx = state.data.cards.findIndex((c) => c.id === state.draggedId);
+      const toIdx = state.data.cards.findIndex((c) => c.id === target.dataset.id);
+      if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
+        const [moved] = state.data.cards.splice(fromIdx, 1);
+        state.data.cards.splice(toIdx, 0, moved);
+        setDirty(true);
+        render();
+      }
+    });
+
+    $('cardGrid').addEventListener('dragend', () => {
+      state.draggedId = null;
+      document.querySelectorAll('.card.dragging, .card.drag-over').forEach((el) => {
+        el.classList.remove('dragging', 'drag-over');
+      });
+    });
+
+    // Card Actions + Copy URL
+    $('cardGrid').addEventListener('click', async (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.copy);
+          copyBtn.classList.add('copied');
+          copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+          showToast('Bağlantı kopyalandı.', 'success');
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+          }, 1500);
+        } catch {
+          showToast('Kopyalama desteklenmiyor.', 'error');
+        }
+        return;
+      }
+
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
       const id = btn.dataset.id;
@@ -1242,6 +2361,10 @@
 
       if (action === 'edit') {
         openCardModal(state.data.cards[idx]);
+      } else if (action === 'toggle-pin') {
+        state.data.cards[idx].pinned = !state.data.cards[idx].pinned;
+        setDirty(true);
+        render();
       } else if (action === 'delete') {
         if (confirm(`"${state.data.cards[idx].title}" kartını silmek istediğine emin misin?`)) {
           state.data.cards.splice(idx, 1);
@@ -1257,6 +2380,38 @@
         setDirty(true);
         render();
       }
+    });
+
+    $('categoryList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill');
+      if (!btn) return;
+      state.selectedCategory = btn.dataset.cat;
+      render();
+    });
+
+    $('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      render();
+    });
+
+    $('cardTitle').addEventListener('input', updateLivePreview);
+    $('cardIcon').addEventListener('input', updateLivePreview);
+    $('cardUrl').addEventListener('blur', updateLivePreview);
+
+    $('presetPicker').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-preset]');
+      if (!btn) return;
+      const val = btn.dataset.preset;
+      $('cardIcon').value = $('cardIcon').value.trim() === val ? '' : val;
+      updateLivePreview();
+    });
+
+    $('colorSwatches').addEventListener('click', (e) => {
+      const sw = e.target.closest('.swatch');
+      if (!sw) return;
+      state.selectedColor = sw.dataset.color;
+      renderSwatches();
+      updateLivePreview();
     });
 
     $('btnOpenLogin').addEventListener('click', () => {
@@ -1281,9 +2436,7 @@
 
       try {
         await loadFromGitHubAPI(auth);
-        if ($('rememberAuth').checked) {
-          localStorage.setItem('dash_gh_auth', JSON.stringify(auth));
-        }
+        if ($('rememberAuth').checked) localStorage.setItem('dash_gh_auth', JSON.stringify(auth));
         enterAdminMode('github', auth);
         closeModal('loginModal');
         $('ghToken').value = '';
@@ -1305,12 +2458,44 @@
       enterAdminMode('demo');
       closeModal('loginModal');
       render();
-      showToast('Yerel test modu aktif. İstediğin gibi düzenleyebilirsin.');
+      showToast('Yerel test modu aktif.');
     });
 
     $('btnAddCard').addEventListener('click', () => openCardModal(null));
     $('btnPublish').addEventListener('click', publishChanges);
     $('btnLogout').addEventListener('click', logoutAdmin);
+    $('btnBackup').addEventListener('click', () => openModal('backupModal'));
+
+    $('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('data.json indirildi.', 'success');
+    });
+
+    $('importJsonFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || !parsed.profile || !Array.isArray(parsed.cards)) {
+          throw new Error('Geçersiz data.json formatı.');
+        }
+        state.data = parsed;
+        setDirty(true);
+        closeModal('backupModal');
+        render();
+        showToast('Yedek yüklendi. Yayınlamayı unutma.', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
 
     $('btnEditProfile').addEventListener('click', () => {
       $('editName').value = state.data.profile.name || '';
@@ -1331,14 +2516,7 @@
       setDirty(true);
       closeModal('profileModal');
       render();
-      showToast('Profil güncellendi. Yayınlamayı unutma.');
-    });
-
-    $('colorSwatches').addEventListener('click', (e) => {
-      const sw = e.target.closest('.swatch');
-      if (!sw) return;
-      state.selectedColor = sw.dataset.color;
-      renderSwatches();
+      showToast('Profil güncellendi.');
     });
 
     $('cardForm').addEventListener('submit', (e) => {
@@ -1352,7 +2530,8 @@
         category: $('cardCat').value.trim() || 'Genel',
         icon: $('cardIcon').value.trim(),
         color: state.selectedColor,
-        wide: $('cardWide').checked
+        wide: $('cardWide').checked,
+        pinned: $('cardPinned').checked
       };
 
       if (id) {
@@ -1365,10 +2544,10 @@
       setDirty(true);
       closeModal('cardModal');
       render();
-      showToast(id ? 'Kart güncellendi.' : 'Yeni kart eklendi.');
+      showToast(id ? 'Kart güncellendi.' : 'Yeni kart eklendi.', 'success');
     });
 
-    // Modal kapatma & kısayollar
+    // Modal closing & global shortcuts
     document.querySelectorAll('[data-close]').forEach((el) => {
       el.addEventListener('click', () => closeModal(el.dataset.close));
     });
@@ -1379,8 +2558,15 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if ($('cmdModal').classList.contains('open')) closeModal('cmdModal');
+        else openCommandPalette();
+        return;
+      }
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        return;
       }
       if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
         e.preventDefault();
@@ -1395,9 +2581,13 @@
       }
     });
 
-    // İlk Yükleme
+    // Init
     async function init() {
-      // 1. Herkes için statik data.json'ı çek
+      applyTheme();
+      applyViewMode();
+      updateClock();
+      setInterval(updateClock, 15000);
+
       try {
         const res = await fetch(`./${CONFIG.dataFile}?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
@@ -1406,13 +2596,10 @@
             state.data = parsed;
           }
         }
-      } catch {
-        // Dosya yerel açıldıysa veya data.json henüz oluşturulmadıysa varsayılanla devam et
-      }
+      } catch {}
 
       render();
 
-      // 2. Kayıtlı yönetici oturumu varsa otomatik aç ve en güncel veriyi API'den çek
       const savedAuth = localStorage.getItem('dash_gh_auth');
       if (savedAuth) {
         try {
