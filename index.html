@@ -909,14 +909,31 @@
       }
     }
 
-    function getFaviconUrl(url) {
+    function getFaviconSources(url) {
       try {
-        const host = new URL(safeUrl(url)).hostname;
-        return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+        const parsed = new URL(safeUrl(url));
+        const host = parsed.hostname;
+        const origin = parsed.origin;
+        return [
+          `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(origin)}&size=64`,
+          `https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`,
+          `${origin}/favicon.ico`
+        ];
       } catch {
-        return '';
+        return [];
       }
     }
+
+    window.handleFaviconError = function (img) {
+      const fallbacks = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+      if (fallbacks.length > 0) {
+        const next = fallbacks.shift();
+        img.dataset.fallbacks = fallbacks.join('|');
+        img.src = next;
+      } else {
+        img.outerHTML = '🔗';
+      }
+    };
 
     function detectGitHubRepo() {
       const host = window.location.hostname;
@@ -1008,10 +1025,19 @@
         .map((card) => {
           const theme = COLORS[card.color] || COLORS.indigo;
           const url = safeUrl(card.url);
-          const iconHtml =
-            card.icon && card.icon.trim()
-              ? escapeHtml(card.icon.trim())
-              : `<img src="${escapeHtml(getFaviconUrl(url))}" alt="" onerror="this.outerHTML='🔗'" />`;
+
+          let iconHtml;
+          if (card.icon && card.icon.trim()) {
+            iconHtml = escapeHtml(card.icon.trim());
+          } else {
+            const sources = getFaviconSources(url);
+            if (sources.length > 0) {
+              const [first, ...rest] = sources;
+              iconHtml = `<img src="${escapeHtml(first)}" data-fallbacks="${escapeHtml(rest.join('|'))}" alt="" referrerpolicy="no-referrer" onerror="handleFaviconError(this)" />`;
+            } else {
+              iconHtml = '🔗';
+            }
+          }
 
           return `
             <article class="card ${card.wide ? 'wide' : ''}" style="--card-glow:${theme.glow}; --card-border:${theme.border};">
