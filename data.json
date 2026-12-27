@@ -7,6 +7,26 @@
   },
   "cards": [
     {
+      "id": "c_my6041lpg82q",
+      "title": "English",
+      "url": "https://english-lab-omer-riga.omerfarukmemis48.chatgpt.site/#bugun",
+      "description": "",
+      "category": "Genel",
+      "icon": "",
+      "color": "indigo",
+      "wide": false
+    },
+    {
+      "id": "c_my603ongu18e",
+      "title": "Math",
+      "url": "https://matik-omer-27.omerfarukmemis48.chatgpt.site/",
+      "description": "",
+      "category": "Genel",
+      "icon": "",
+      "color": "indigo",
+      "wide": false
+    },
+    {
       "id": "c2",
       "title": "Letonca Ödevi",
       "url": "https://omer-memis.github.io/letoncaodev.html",
